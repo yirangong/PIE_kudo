@@ -1,0 +1,412 @@
+/* Hallmark · macrostructure: brand-locked (docs/brand is the design system) · tone: editorial, race-morning steady · anchor hue: lane blue
+ * theme: studied from docs/brand/tokens.css · display: Newsreader · body: Archivo · one lane-blue action per screen
+ */
+
+/* App-level layout constants. Colors, type, spacing and radii all come from tokens.css;
+   these are only the fixed sizes the spec names (phone frame, bar height) and motion timing. */
+:root {
+  --frame-w: 390px;
+  --frame-h: 844px;
+  --bar-h: 48px;
+  --mark-s: 16px;
+  --icon-s: 20px;
+  --avatar-s: 32px;
+  --avatar-l: 48px;
+  --wordmark-s: 28px;
+  --dur: 200ms;
+  --dur-save: 600ms;
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --scrim: 0.32;
+}
+
+html,
+body {
+  overflow-x: clip;
+}
+html,
+body,
+#root {
+  min-height: 100%;
+}
+* {
+  box-sizing: border-box;
+}
+button {
+  font: inherit;
+  color: inherit;
+}
+a {
+  color: inherit;
+}
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+/* Brand component widths are fixed in the reference markup; in the app they fill the column. */
+.kd-lanes,
+.kd-event,
+.kd-proposal {
+  width: auto;
+}
+.kd-lanes li {
+  display: block;
+  padding: 0;
+}
+
+/* The status tag that isn't "go" or "stop": waitlist. Same hairline tag, muted. */
+.kd-tag-wait {
+  border-color: var(--ink-muted);
+  color: var(--ink-muted);
+  cursor: default;
+}
+
+/* Visually hidden, still read aloud. */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---------- Stage and phone ---------- */
+.stage {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: var(--space-4) 0;
+}
+.phone {
+  position: relative;
+  width: var(--frame-w);
+  height: min(var(--frame-h), calc(100dvh - var(--space-16) - var(--bar-h)));
+  border: 1px solid var(--rule);
+  background: var(--paper);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.stage-note {
+  display: flex;
+  gap: var(--space-4);
+  align-items: center;
+}
+@media (max-width: 480px) {
+  .stage {
+    padding: 0;
+    display: block;
+  }
+  .phone {
+    width: 100%;
+    height: 100dvh;
+    border: 0;
+  }
+  .stage-note {
+    display: none;
+  }
+}
+
+.screen {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: clip;
+}
+.gutter {
+  padding-inline: var(--space-4);
+}
+.bar {
+  flex: none;
+  padding: var(--space-3) var(--space-4);
+  border-top: 1px solid var(--rule);
+  background: var(--paper);
+}
+.bar-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  min-height: var(--bar-h);
+}
+
+/* Section: label kicker, full-width hairline, content. */
+.section {
+  margin-top: var(--space-12);
+}
+.section > .kd-label {
+  padding-bottom: var(--space-2);
+  border-bottom: 1px solid var(--rule);
+}
+
+/* Lane rows: numbered like lanes, hairline between. */
+.lane-row {
+  display: grid;
+  grid-template-columns: var(--space-8) minmax(0, 1fr) auto;
+  gap: var(--space-3);
+  align-items: baseline;
+  padding: var(--space-4) 0;
+  text-decoration: none;
+  width: 100%;
+  background: none;
+  border: 0;
+  text-align: left;
+  cursor: pointer;
+}
+.lane-row .t {
+  overflow-wrap: anywhere;
+}
+.lane-row:hover .t {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+}
+.lane-row-end {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--space-2);
+}
+.kd-lanes li[aria-current='true'] .t {
+  text-decoration: underline;
+}
+
+/* Wordmark at app size. */
+.kd-wordmark.small {
+  font-size: var(--wordmark-s);
+}
+.wordmark-btn {
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.lane-mark {
+  width: var(--mark-s);
+  height: var(--mark-s);
+  display: block;
+  flex: none;
+}
+
+.icon-btn {
+  width: var(--bar-h);
+  height: var(--bar-h);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  color: var(--ink);
+}
+.icon-btn svg {
+  width: var(--icon-s);
+  height: var(--icon-s);
+}
+
+.muted {
+  color: var(--ink-muted);
+}
+
+/* Avatars: the only circles. An initial, never a fake face. */
+.avatar {
+  width: var(--avatar-s);
+  height: var(--avatar-s);
+  border-radius: var(--radius-avatar);
+  background: var(--rule-soft);
+  color: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  text-indent: 0.14em;
+}
+.avatar.large {
+  width: var(--avatar-l);
+  height: var(--avatar-l);
+}
+
+.photo-img {
+  aspect-ratio: 4 / 5;
+  width: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+/* Bottom tabs */
+.tabs {
+  flex: none;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-top: 1px solid var(--rule);
+  background: var(--paper);
+}
+.tab {
+  height: var(--bar-h);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  color: var(--ink-muted);
+}
+.tab span {
+  padding-block: var(--space-1);
+  border-bottom: 2px solid transparent;
+}
+.tab:hover span {
+  color: var(--ink);
+}
+.tab.active span {
+  color: var(--ink);
+  border-bottom-color: var(--lane);
+}
+
+/* Sheets: slide up 8px and fade, 200ms ease-out. */
+.sheet-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+.scrim {
+  position: absolute;
+  inset: 0;
+  background: var(--ink);
+  opacity: var(--scrim);
+  border: 0;
+  padding: 0;
+  animation: fade var(--dur) var(--ease-out);
+}
+.sheet {
+  position: relative;
+  max-height: 92%;
+  overflow-y: auto;
+  animation: slide-up var(--dur) var(--ease-out);
+}
+.sheet-plain {
+  background: var(--paper-raised);
+  border-top: 1px solid var(--rule);
+  padding: var(--space-6) var(--space-4);
+}
+@keyframes slide-up {
+  from {
+    transform: translateY(var(--space-2));
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(var(--space-2));
+  }
+}
+.enter {
+  animation: enter var(--dur) var(--ease-out) both;
+}
+
+/* The finish line: a hairline draws left to right, then the status appears. */
+.finish-line {
+  height: 1px;
+  background: var(--rule);
+  transform-origin: left center;
+  animation: draw var(--dur-save) var(--ease-out) both;
+}
+.after-finish {
+  animation: fade var(--dur) var(--ease-out) var(--dur-save) both;
+}
+@keyframes draw {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sheet,
+  .enter {
+    animation: fade 150ms linear;
+  }
+  .finish-line {
+    animation: fade 150ms linear both;
+  }
+  .after-finish {
+    animation: fade 150ms linear 150ms both;
+  }
+  .kd-btn {
+    transition: none;
+  }
+}
+
+/* Demo menu rows */
+.menu-list {
+  list-style: none;
+  margin: var(--space-4) 0 0;
+  padding: 0;
+  border-top: 1px solid var(--rule);
+}
+.menu-list li {
+  border-bottom: 1px solid var(--rule-soft);
+}
+.menu-list li:last-child {
+  border-bottom-color: var(--rule);
+}
+.menu-item {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: var(--bar-h);
+  background: none;
+  border: 0;
+  padding: var(--space-2) 0;
+  text-align: left;
+  cursor: pointer;
+}
+.menu-item:hover .body {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.seg {
+  display: flex;
+  gap: var(--space-1);
+}
+
+a.kd-btn:not(.kd-btn-text) {
+  text-decoration: none;
+}
+
+/* A selected tag shown as a word (not a button): same ink fill as aria-pressed. */
+.kd-tag.is-on {
+  background: var(--ink);
+  color: var(--paper);
+  cursor: inherit;
+}

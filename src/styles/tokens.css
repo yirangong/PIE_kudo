@@ -1,0 +1,53 @@
+/* Kudos — generated from tokens.json */
+:root, [data-theme="light"] {
+  --paper: #f4f1ea;
+  --paper-raised: #fbfaf6;
+  --ink: #111111;
+  --ink-muted: #5f5c55;
+  --rule: #111111;
+  --rule-soft: #d9d4c8;
+  --lane: #2340e8;
+  --on-lane: #f4f1ea;
+  --lane-soft: #e3e7fb;
+  --go: #1f5c3a;
+  --go-soft: #e2eee5;
+  --stop: #a1121b;
+  --focus-ring: var(--ink);
+}
+[data-theme="dark"] {
+  --paper: #0e0e0e;
+  --paper-raised: #181818;
+  --ink: #f4f1ea;
+  --ink-muted: #a3a099;
+  --rule: #f4f1ea;
+  --rule-soft: #2a2a2a;
+  --lane: #7088ff;
+  --on-lane: #0e0e0e;
+  --lane-soft: #151b3a;
+  --go: #5fc48d;
+  --go-soft: #13281c;
+  --stop: #ff8f87;
+  --focus-ring: var(--ink);
+}
+:root {
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --radius-none: 0px;
+  --radius-avatar: 50%;
+  --font-serif: Newsreader, "Iowan Old Style", Georgia, serif;
+  --font-sans: Archivo, "Helvetica Neue", Arial, sans-serif;
+}
+.display { font-family: var(--font-serif); font-size: 64px; line-height: 64px; font-weight: 400; letter-spacing: -0.02em; }
+.headline { font-family: var(--font-serif); font-size: 36px; line-height: 40px; font-weight: 400; letter-spacing: -0.01em; }
+.title { font-family: var(--font-serif); font-size: 22px; line-height: 28px; font-weight: 500; }
+.quote { font-family: var(--font-serif); font-size: 20px; line-height: 28px; font-weight: 400; font-style: italic; }
+.stat { font-family: var(--font-sans); font-size: 44px; line-height: 44px; font-weight: 600; letter-spacing: -0.02em; }
+.body { font-family: var(--font-sans); font-size: 16px; line-height: 24px; font-weight: 400; }
+.body-s { font-family: var(--font-sans); font-size: 14px; line-height: 20px; font-weight: 400; }
+.label { font-family: var(--font-sans); font-size: 11px; line-height: 16px; font-weight: 600; letter-spacing: 0.14em; }
