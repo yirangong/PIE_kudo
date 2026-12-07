@@ -1,0 +1,27 @@
+.head {
+  padding-block: var(--space-4) var(--space-8);
+}
+.title {
+  margin-top: var(--space-2);
+}
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: var(--space-6) 0 var(--space-8);
+}
+.list {
+  margin-top: var(--space-2);
+}
+.rowMain {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+}
+.empty {
+  margin-top: var(--space-4);
+}
+.space {
+  height: var(--space-12);
+}

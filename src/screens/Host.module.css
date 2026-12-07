@@ -1,0 +1,109 @@
+.page {
+  padding: var(--space-8) var(--space-16) var(--space-16);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+@media (max-width: 768px) {
+  .page {
+    padding: var(--space-6) var(--space-4) var(--space-12);
+  }
+}
+.head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  padding-bottom: var(--space-4);
+  margin-bottom: var(--space-12);
+  border-bottom: 1px solid var(--rule);
+}
+.brand {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+}
+.headActions {
+  display: flex;
+  gap: var(--space-4);
+  align-items: center;
+}
+.title {
+  overflow-wrap: anywhere;
+}
+.section {
+  margin-top: var(--space-12);
+  min-width: 0;
+}
+.section > :global(.kd-label) {
+  padding-bottom: var(--space-2);
+  border-bottom: 1px solid var(--rule);
+}
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.table th {
+  text-align: left;
+  padding: var(--space-3) var(--space-3) var(--space-3) 0;
+  border-bottom: 1px solid var(--rule-soft);
+}
+.table td {
+  padding: var(--space-4) var(--space-3) var(--space-4) 0;
+  border-bottom: 1px solid var(--rule);
+  vertical-align: baseline;
+}
+.table tr[aria-current='true'] :global(.title) {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+}
+.num {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-stretch: 75%;
+  font-variant-numeric: tabular-nums;
+}
+.rowBtn {
+  background: none;
+  border: 0;
+  padding: 0;
+  text-align: left;
+  cursor: pointer;
+}
+.rowBtn:hover :global(.title) {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.cols {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--space-16);
+}
+@media (max-width: 768px) {
+  .cols {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+  .table thead {
+    display: none;
+  }
+}
+.rsvps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.rsvps li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) 0;
+  border-bottom: 1px solid var(--rule-soft);
+}
+.score {
+  margin-top: var(--space-6);
+}

@@ -1,0 +1,36 @@
+.head {
+  padding-block: var(--space-4) var(--space-8);
+}
+.title {
+  margin-top: var(--space-2);
+}
+.empty {
+  margin-top: var(--space-6);
+}
+.demo {
+  margin-top: var(--space-4);
+  margin-left: calc(var(--space-2) * -1);
+}
+.list {
+  margin-top: var(--space-8);
+}
+.person {
+  display: grid !important;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-4) 0 !important;
+}
+.personText {
+  display: flex;
+  flex-direction: column;
+}
+.prompt {
+  margin-top: var(--space-12);
+}
+.promptAction {
+  margin-top: var(--space-6);
+}
+.space {
+  height: var(--space-12);
+}
