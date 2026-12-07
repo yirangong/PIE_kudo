@@ -14,15 +14,36 @@ This is the prototype for COMS 4460 (PIE), by Yiran Gong.
 | `docs/brand/` | The brand system: guidelines, tokens, component markup and logos |
 | `CLAUDE.md` | Instructions for coding agents building the prototype |
 
-The app itself (Vite + React + TypeScript) hasn't been scaffolded yet; the spec describes it.
+| `src/` | The clickable prototype (Vite + React + TypeScript, plain CSS on the brand tokens) |
+| `src/agent/match.ts` | The simulated agent: a pure matcher, tested in `match.test.ts` |
 
 ## Running the app
-
-Once it's built:
 
 ```bash
 npm install
 npm run dev
 ```
 
-Reset the demo with `?reset=1` in the URL.
+`npm test` runs the matcher tests; `npm run build` makes the static site in `dist/`.
+
+## Demo script (under 2 minutes)
+
+1. Welcome: GET STARTED. Onboarding is pre-filled with Sofia's profile, so tap through all three steps.
+2. Race home: tap "Kudos found 2 plans", then SAVE MY SPOT on the shakeout. Watch the finish line draw.
+3. Try NOT THIS ONE on the second plan and answer TIME: Kudos brings in something later in the day.
+4. Demo controls: "Skip to the day before" shows tomorrow's reminder from Maya.
+5. Demo controls: "Mark the shakeout attended", then PEOPLE: keep in touch, and ASK PRIYA about Berlin.
+
+## Demo controls and reset
+
+- Open them with the "Demo controls" link under the phone frame, by holding the wordmark, or with Shift+D.
+- They skip to the day before your first plan, mark a plan attended, switch Light / Night, open the host dashboard (`#/host`), and reset the demo.
+- Add `?reset=1` to the URL to start over. State lives in `localStorage` under `kudos:v1`.
+
+## Photos
+
+The photo slots show the brand placeholder (PHOTO — 4:5). Drop real photos into `public/photos/` using the filenames in `docs/product/seed-data.json` (for example `ev-shakeout-regents.jpg`, plus `welcome.jpg` for the welcome screen) and they replace the placeholders automatically.
+
+## Deploying
+
+`.github/workflows/deploy.yml` builds, tests and publishes to GitHub Pages on every push to `main`. Turn it on once in the repo: Settings → Pages → Source: GitHub Actions.
