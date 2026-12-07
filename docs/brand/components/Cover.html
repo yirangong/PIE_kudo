@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<!-- Reference markup. Switch data-theme to "dark" for Night. -->
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../components.css">
+<meta charset="utf-8">
+<title>Kudos</title>
+<style>
+  html, body { margin:0; height:100%; }
+  body { background:var(--paper); color:var(--ink); font-family:var(--font-sans); overflow:hidden; }
+  .cover { position:relative; height:288px; overflow:hidden; }
+  .art { position:absolute; top:0; left:480px; width:480px; height:288px; overflow:hidden; }
+  .art svg { display:block; width:560px; height:288px; }
+  .deep { fill:var(--ink); }
+  .brand { fill:var(--lane); }
+  .soft { fill:var(--lane-soft); }
+  [data-theme="dark"] .soft { fill:var(--ink-muted); }
+  .lane-line { fill:var(--paper); }
+  .lane-blue { fill:var(--lane); }
+  .finish { fill:var(--rule); }
+  .words { position:absolute; left:var(--space-8); bottom:var(--space-8); max-width:440px; }
+  .name { margin:0; font-family:var(--font-serif); font-style:italic; font-size:120px; line-height:.92; font-weight:400; letter-spacing:-.02em; color:var(--ink); }
+  .tag { margin:var(--space-2) 0 0 4px; font-size:14px; line-height:20px; color:var(--ink-muted); }
+</style>
+</head>
+<body>
+<div class="cover">
+<div class="art" aria-hidden="true">
+<svg viewBox="0 0 560 288" width="560" height="288">
+<!--
+  blocks      ink 200×232 slab bled off the top (the ground of the brand) · lane 96×104 (the one accent) · lane-soft 200×168 bleeding off the right edge (the agent's ground; ink-muted in Night) ≈ 32% of 960×288
+  arrangement one tall ink slab with satellites, square corners (radius-none), bottoms on one line space-16 above the edge, space-4 gutters
+  pattern     editorial hairlines read as track lanes: two 2px paper lane lines and one 4px lane-blue lane cut into the ink slab, plus one 1px rule finish line under every block, because the README's idea is "the lane line"
+  scales      sides in space-4/space-8 multiples; gutters space-4; lanes at space-12 pitch; corners radius-none
+-->
+<rect class="deep" x="24" y="-8" width="200" height="232"/>
+<rect class="lane-line" x="72" y="-8" width="2" height="232"/>
+<rect class="lane-blue" x="122" y="-8" width="4" height="232"/>
+<rect class="lane-line" x="174" y="-8" width="2" height="232"/>
+<rect class="brand" x="240" y="120" width="96" height="104"/>
+<rect class="soft" x="352" y="56" width="208" height="168"/>
+<rect class="finish" x="24" y="240" width="536" height="1"/>
+</svg>
+</div>
+<div class="words">
+<h1 class="name">Kudos</h1>
+<p class="tag">Race solo. Not alone.</p>
+</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,111 @@
+{
+  "_note": "Demo data for the Kudos prototype. Every host, person and sponsor here is made up. Race dates are placeholders: confirm them before a demo.",
+  "races": [
+    { "id": "london-marathon-2027", "name": "London Marathon", "type": "marathon", "city": "London", "raceDay": "2027-04-25", "startTime": "10:00", "commitments": [ { "label": "Bib pickup (expo)", "day": "2027-04-23", "start": "10:00", "end": "20:00", "flexible": true }, { "label": "Race start", "day": "2027-04-25", "start": "10:00", "end": "15:00", "flexible": false } ] },
+    { "id": "hyrox-london-2027", "name": "HYROX London", "type": "hyrox", "city": "London", "raceDay": "2027-05-08", "startTime": "09:00", "commitments": [ { "label": "Wave start", "day": "2027-05-08", "start": "09:00", "end": "11:00", "flexible": false } ] }
+  ],
+  "areas": [
+    { "id": "marylebone", "name": "Marylebone" },
+    { "id": "kings-cross", "name": "King's Cross" },
+    { "id": "shoreditch", "name": "Shoreditch" },
+    { "id": "south-bank", "name": "South Bank" }
+  ],
+  "user": {
+    "name": "Sofia",
+    "homeCity": "Lisbon",
+    "raceId": "london-marathon-2027",
+    "areaId": "marylebone",
+    "easyPace": "6:15",
+    "goalPace": "5:40",
+    "tags": ["shakeout", "coffee-after"],
+    "social": "small-group",
+    "upcomingRaces": ["berlin-marathon-2027"]
+  },
+  "hosts": [
+    { "id": "northside", "name": "Northside Run Studio", "kind": "studio", "lead": "Maya", "welcomeScore": 4.8, "photo": "host-northside.jpg" },
+    { "id": "canal-street", "name": "Canal Street Run Club", "kind": "run-club", "lead": "Tom", "welcomeScore": 4.6, "photo": "host-canal-street.jpg" },
+    { "id": "ironworks", "name": "Ironworks Functional Gym", "kind": "gym", "lead": "Dee", "welcomeScore": 4.7, "photo": "host-ironworks.jpg" },
+    { "id": "hanover-coffee", "name": "Hanover Coffee", "kind": "cafe", "lead": "Sam", "welcomeScore": 4.9, "photo": "host-hanover.jpg" }
+  ],
+  "sponsors": [
+    { "id": "tidewater", "name": "Tidewater Hydration", "offer": "Samples after the run and 15% off with code SHAKEOUT15" }
+  ],
+  "events": [
+    {
+      "id": "ev-shakeout-regents", "raceId": "london-marathon-2027", "hostId": "northside", "sponsorId": "tidewater",
+      "title": "A shakeout", "titleItalic": "before bib pickup", "format": "shakeout", "tags": ["shakeout"],
+      "day": "2027-04-23", "start": "07:30", "end": "08:15",
+      "meetingPoint": "Regent's Park, Hanover Gate", "distanceKm": 3, "paceMin": "6:00", "paceMax": "6:45", "noDrop": true,
+      "capacity": 15, "going": 8, "goingSolo": 4, "waitlist": false, "price": 0,
+      "walkMinutes": { "marylebone": 10, "kings-cross": 25, "shoreditch": 40, "south-bank": 35 },
+      "prompts": [ { "q": "The pace", "a": "Easy. Everyone waits at the turn." }, { "q": "Who comes", "a": "Mostly visitors racing on Sunday, plus a few of our regulars." }, { "q": "After", "a": "Electrolytes and stretching on the grass, done by 08:15." } ],
+      "photo": "ev-shakeout-regents.jpg"
+    },
+    {
+      "id": "ev-canal-easy", "raceId": "london-marathon-2027", "hostId": "canal-street",
+      "title": "Easy miles", "titleItalic": "along the canal", "format": "shakeout", "tags": ["shakeout"],
+      "day": "2027-04-24", "start": "08:00", "end": "08:40",
+      "meetingPoint": "Granary Square steps", "distanceKm": 4, "paceMin": "5:45", "paceMax": "6:30", "noDrop": true,
+      "capacity": 20, "going": 12, "goingSolo": 5, "waitlist": false, "price": 0,
+      "walkMinutes": { "marylebone": 22, "kings-cross": 5, "shoreditch": 25, "south-bank": 35 },
+      "prompts": [ { "q": "The pace", "a": "Chatty. If you can't talk, we're going too fast." }, { "q": "After", "a": "Pastries at the market, for whoever's hungry." } ],
+      "photo": "ev-canal-easy.jpg"
+    },
+    {
+      "id": "ev-tempo-hard", "raceId": "london-marathon-2027", "hostId": "canal-street",
+      "title": "Tempo Thursday", "titleItalic": "", "format": "workout", "tags": ["workout"],
+      "day": "2027-04-22", "start": "18:30", "end": "19:45",
+      "meetingPoint": "Granary Square steps", "distanceKm": 10, "paceMin": "4:30", "paceMax": "5:00", "noDrop": false,
+      "capacity": 25, "going": 19, "goingSolo": 2, "waitlist": false, "price": 0,
+      "walkMinutes": { "marylebone": 22, "kings-cross": 5, "shoreditch": 25, "south-bank": 35 },
+      "prompts": [ { "q": "The pace", "a": "Hard. This is a regular club session, not a shakeout." } ],
+      "photo": "ev-tempo.jpg",
+      "_why": "The matcher should NOT propose this to Sofia: too fast, and too hard this close to race day."
+    },
+    {
+      "id": "ev-pasta", "raceId": "london-marathon-2027", "hostId": "hanover-coffee",
+      "title": "Pasta night", "titleItalic": "with solo runners", "format": "carb-load", "tags": ["carb-load-dinner"],
+      "day": "2027-04-24", "start": "18:00", "end": "19:30",
+      "meetingPoint": "Hanover Coffee, back room", "distanceKm": 0, "paceMin": null, "paceMax": null, "noDrop": true,
+      "capacity": 12, "going": 9, "goingSolo": 9, "waitlist": false, "price": 18,
+      "walkMinutes": { "marylebone": 8, "kings-cross": 20, "shoreditch": 35, "south-bank": 30 },
+      "prompts": [ { "q": "The table", "a": "Twelve seats, all solo racers. Early night guaranteed." } ],
+      "photo": "ev-pasta.jpg"
+    },
+    {
+      "id": "ev-coffee-after", "raceId": "london-marathon-2027", "hostId": "hanover-coffee",
+      "title": "Coffee", "titleItalic": "after the finish", "format": "meetup", "tags": ["coffee-after"],
+      "day": "2027-04-25", "start": "15:30", "end": "17:00",
+      "meetingPoint": "Hanover Coffee", "distanceKm": 0, "paceMin": null, "paceMax": null, "noDrop": true,
+      "capacity": 30, "going": 14, "goingSolo": 11, "waitlist": false, "price": 0,
+      "walkMinutes": { "marylebone": 8, "kings-cross": 20, "shoreditch": 35, "south-bank": 30 },
+      "prompts": [ { "q": "Bring", "a": "Your medal, your stories, your sore legs." } ],
+      "photo": "ev-coffee-after.jpg"
+    },
+    {
+      "id": "ev-recovery", "raceId": "london-marathon-2027", "hostId": "northside",
+      "title": "Recovery flow", "titleItalic": "the morning after", "format": "recovery", "tags": ["recovery"],
+      "day": "2027-04-26", "start": "10:00", "end": "10:45",
+      "meetingPoint": "Northside Run Studio", "distanceKm": 0, "paceMin": null, "paceMax": null, "noDrop": true,
+      "capacity": 16, "going": 16, "goingSolo": 7, "waitlist": true, "price": 12,
+      "walkMinutes": { "marylebone": 12, "kings-cross": 25, "shoreditch": 40, "south-bank": 35 },
+      "prompts": [ { "q": "The vibe", "a": "Slow mobility, no one is judging your stairs technique." } ],
+      "photo": "ev-recovery.jpg"
+    },
+    {
+      "id": "ev-hyrox-warmup", "raceId": "hyrox-london-2027", "hostId": "ironworks",
+      "title": "Sled and wall balls", "titleItalic": "a light primer", "format": "warm-up", "tags": ["warm-up"],
+      "day": "2027-05-07", "start": "17:00", "end": "17:45",
+      "meetingPoint": "Ironworks Functional Gym", "distanceKm": 0, "paceMin": null, "paceMax": null, "noDrop": true,
+      "capacity": 14, "going": 6, "goingSolo": 4, "waitlist": false, "price": 0,
+      "walkMinutes": { "marylebone": 30, "kings-cross": 25, "shoreditch": 10, "south-bank": 30 },
+      "prompts": [ { "q": "The load", "a": "Light. You're priming, not training." } ],
+      "photo": "ev-hyrox-warmup.jpg"
+    }
+  ],
+  "people": [
+    { "id": "priya", "name": "Priya", "homeCity": "Manchester", "eventIds": ["ev-shakeout-regents"], "upcomingRaces": ["berlin-marathon-2027"] },
+    { "id": "jonas", "name": "Jonas", "homeCity": "Copenhagen", "eventIds": ["ev-shakeout-regents"], "upcomingRaces": [] },
+    { "id": "ade", "name": "Ade", "homeCity": "London", "eventIds": ["ev-shakeout-regents", "ev-coffee-after"], "upcomingRaces": [] }
+  ]
+}
