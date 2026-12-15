@@ -1,13 +1,13 @@
+import athleteNames from './athlete-names.json';
 import { seed } from './index';
 
-const first = 'Mina Theo Noor Ben Lina Kai Eva Omar Iris Sam Tess Max Alba Luis Rosa Leo'.split(' ');
-const last = 'Park Ellis Reed Malik Lin Silva Costa Green Cruz Ali Chan Roy Stone Bell Wood'.split(' ');
+const weekendNames = [...seed.people.map(person => person.name), ...athleteNames];
 export const shakeout = 'ev-shakeout-regents';
-export const runners = Array.from({length: 240}, (_, i) => {
+export const runners = weekendNames.map((name, i) => {
   const person = seed.people[i];
   return {
     id: person?.id ?? 'runner-' + i,
-    name: person?.name ?? first[i % first.length] + ' ' + last[Math.floor(i / first.length)],
+    name,
     pace: ['6:15','6:30','6:00','5:45','6:45'][i % 5],
     solo: i % 2 === 0,
     events: [...(person?.eventIds ?? [])],
