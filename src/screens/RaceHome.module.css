@@ -66,3 +66,19 @@
 .bottomSpace {
   height: var(--space-12);
 }
+.next {
+  align-items: start;
+}
+.nextLabel {
+  grid-column: 1 / -1;
+}
+.nextFacts {
+  grid-column: 2 / -1;
+  display: grid;
+  gap: var(--space-1);
+}
+.nextFacts > span {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}

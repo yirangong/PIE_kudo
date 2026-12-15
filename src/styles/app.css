@@ -234,9 +234,21 @@ p {
   align-items: center;
   justify-content: center;
   flex: none;
-  text-indent: 0.14em;
+  font-family: var(--font-serif);
+  font-size: var(--space-4);
+  font-style: italic;
+  line-height: 1;
+}
+.avatar[data-tone='0'] {
+  background: var(--ink);
+  color: var(--paper);
+}
+.avatar[data-tone='1'] {
+  border: 1px solid var(--ink-muted);
+  background: var(--paper);
 }
 .avatar.large {
+  font-size: var(--space-6);
   width: var(--avatar-l);
   height: var(--avatar-l);
 }
@@ -257,6 +269,7 @@ p {
   background: var(--paper);
 }
 .tab {
+  gap: var(--space-2);
   height: var(--bar-h);
   display: flex;
   align-items: center;
@@ -409,4 +422,37 @@ a.kd-btn:not(.kd-btn-text) {
   background: var(--ink);
   color: var(--paper);
   cursor: inherit;
+}
+
+.ui-icon {
+  width: var(--icon-s);
+  height: var(--icon-s);
+  flex: none;
+}
+.runners-link {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding-block: var(--space-4);
+  margin-top: var(--space-4);
+  text-decoration: none;
+  border-block: 1px solid var(--rule-soft);
+}
+.runners-link .title,
+.runners-link .body-s {
+  display: block;
+}
+.runners-link:hover .title {
+  text-decoration: underline;
+}
+.runners-link > svg {
+  margin-left: auto;
+}
+.avatar-stack {
+  display: flex;
+  padding-left: var(--space-2);
+}
+.avatar-stack .avatar {
+  margin-left: calc(-1 * var(--space-2));
+  outline: 1px solid var(--paper);
 }

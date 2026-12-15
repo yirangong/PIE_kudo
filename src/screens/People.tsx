@@ -1,3 +1,5 @@
+import { Link } from 'react-router-dom';
+import { ArrowRight, UserPlus, UserCheck } from '@phosphor-icons/react';
 import { Avatar, LaneMark, Wordmark } from '../components/Brand';
 import { TabBar } from '../components/TabBar';
 import { eventById, raceNameFromId, seed } from '../data';
@@ -32,6 +34,7 @@ export function People() {
               <p className={`quote muted ${s.empty}`}>
                 After your first plan, the people you met show up here.
               </p>
+              <Link className={`kd-btn ${s.explore}`} to="/explore">Explore weekend plans <ArrowRight className="ui-icon" weight="light" aria-hidden="true" /></Link>
               <button className={`kd-btn kd-btn-text ${s.demo}`} onClick={() => setDemoOpen(true)}>
                 Demo controls
               </button>
@@ -62,6 +65,7 @@ export function People() {
                           update((st) => ({ ...st, keepInTouch: { ...st.keepInTouch, [p.id]: !on } }))
                         }
                       >
+                        {on ? <UserCheck className="ui-icon" weight="light" aria-hidden="true" /> : <UserPlus className="ui-icon" weight="light" aria-hidden="true" />}
                         {on ? 'Keeping in touch' : 'Keep in touch'}
                       </button>
                     </li>

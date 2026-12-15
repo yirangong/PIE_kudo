@@ -34,3 +34,16 @@
 .space {
   height: var(--space-12);
 }
+.explore {
+  margin-top: var(--space-6);
+  width: 100%;
+}
+.list .person {
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+}
+.person button {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}

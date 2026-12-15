@@ -1,11 +1,22 @@
+import { Barbell, CalendarBlank, Coffee, ForkKnife, PersonSimpleTaiChi, SneakerMove, type Icon } from '@phosphor-icons/react';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { EventTitle, Wordmark } from '../components/Brand';
+import { RunnersLink } from '../components/RunnersLink';
 import { TabBar } from '../components/TabBar';
 import { kickerFor } from '../components/Kicker';
 import { TAGS, eventsForRace } from '../data';
 import { useStore } from '../state/store';
 import s from './Explore.module.css';
+
+const activityIcons: Record<string, Icon> = {
+  shakeout: SneakerMove,
+  workout: Barbell,
+  'carb-load': ForkKnife,
+  meetup: Coffee,
+  recovery: PersonSimpleTaiChi,
+  'warm-up': Barbell,
+};
 
 const FILTERS = [...TAGS, { id: 'workout', label: 'Workout' }];
 
@@ -26,7 +37,7 @@ export function Explore() {
           <h1 className={`headline ${s.title}`}>
             Every plan <em>this weekend</em>
           </h1>
-          {race.id === 'london-marathon-2027' && <p><Link className="kd-btn kd-btn-text" to="/runners">240 runners · Simulated weekend</Link></p>}
+          {race.id === 'london-marathon-2027' && <RunnersLink />}
           <div className={s.filters} role="group" aria-label="Filter by type">
             {FILTERS.map((f) => (
               <button
@@ -47,12 +58,16 @@ export function Explore() {
           ) : (
             <ol className={`kd-lanes ${s.list}`}>
               {shown.map((e, n) => {
+                const ActivityIcon = activityIcons[e.format] ?? CalendarBlank;
                 const st = state.saved[e.id];
                 const full = e.going >= e.capacity;
                 return (
                   <li key={e.id}>
                     <Link className="lane-row" to={`/event/${e.id}`}>
-                      <span className="kd-label kd-num">{String(n + 1).padStart(2, '0')}</span>
+                      <span className={s.activity}>
+                        <ActivityIcon className="ui-icon" weight="light" aria-hidden="true" />
+                        <span className="kd-label kd-num muted">{String(n + 1).padStart(2, '0')}</span>
+                      </span>
                       <span className={s.rowMain}>
                         <span className="t title">
                           <EventTitle title={e.title} italic={e.titleItalic} />

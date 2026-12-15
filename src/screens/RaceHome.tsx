@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { X } from '@phosphor-icons/react';
+import { Clock, MapPin, X } from '@phosphor-icons/react';
 import { EventTitle, LaneMark, Wordmark } from '../components/Brand';
+import { RunnersLink } from '../components/RunnersLink';
 import { TabBar } from '../components/TabBar';
 import { ProposalSheet } from '../components/ProposalSheet';
 import { classify, type Timing } from '../agent/match';
@@ -25,6 +26,11 @@ export function RaceHome() {
     .map((id) => eventById(id))
     .filter((e): e is EventItem => !!e && e.raceId === race.id)
     .sort((a, b) => (a.day + a.start).localeCompare(b.day + b.start));
+
+  const nextPlan = plans.find(e =>
+    state.saved[e.id] === 'confirmed' && !state.attended.includes(e.id) &&
+    minutesBetween(now, { day: e.day, time: e.start }) >= 0
+  );
 
   const left = Math.max(minutesBetween(now, { day: race.raceDay, time: race.startTime }), 0);
   const days = Math.floor(left / 1440);
@@ -74,7 +80,7 @@ export function RaceHome() {
             {race.name} — {shortDate(race.raceDay)}
           </p>
           <h1 className={`display ${s.name}`}>{race.name}</h1>
-          {race.id === 'london-marathon-2027' && <p><Link className="kd-btn kd-btn-text" to="/runners">240 runners · Simulated weekend</Link></p>}
+          {race.id === 'london-marathon-2027' && <RunnersLink />}
           <div className={s.count}>
             <p className="kd-stat">
               {days}
@@ -119,19 +125,24 @@ export function RaceHome() {
                       const st = state.saved[e.id];
                       return (
                         <li key={e.id}>
-                          <Link className="lane-row" to={`/event/${e.id}`}>
+                          <Link className={`lane-row ${e === nextPlan ? s.next : ''}`} to={`/event/${e.id}`}>
+                            {e === nextPlan && <span className={`kd-label ${s.nextLabel}`}>Next up</span>}
                             <span className="kd-label kd-num">{String(n).padStart(2, '0')}</span>
                             <span className="t title">
                               <EventTitle title={e.title} italic={e.titleItalic} />
                             </span>
                             <span className="lane-row-end">
-                              <span className="kd-label kd-label-muted kd-num">
-                                {weekday(e.day)} {e.start}
-                              </span>
+                              {e !== nextPlan && <span className="kd-label kd-label-muted kd-num">{weekday(e.day)} {e.start}</span>}
                               <span className={`kd-tag ${st === 'confirmed' ? 'kd-tag-go' : 'kd-tag-wait'}`}>
                                 {st === 'confirmed' ? 'Confirmed' : 'Waitlist'}
                               </span>
                             </span>
+                            {e === nextPlan && (
+                              <span className={s.nextFacts}>
+                                <span className="body kd-num"><Clock className="ui-icon" weight="light" aria-hidden="true" />{weekday(e.day)} {e.start}</span>
+                                <span className="body-s"><MapPin className="ui-icon" weight="light" aria-hidden="true" />{e.meetingPoint}</span>
+                              </span>
+                            )}
                           </Link>
                         </li>
                       );

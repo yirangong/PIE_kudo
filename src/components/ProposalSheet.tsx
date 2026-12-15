@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { X } from '@phosphor-icons/react';
+import { Clock, MapPin, UsersThree, X } from '@phosphor-icons/react';
 import { Sheet } from './Sheet';
 import { EventTitle, LaneMark } from './Brand';
 import { BOOST_NOTES, DECLINE_REASONS, match, type Boost } from '../agent/match';
@@ -135,17 +135,17 @@ export function ProposalSheet({ onClose }: { onClose: () => void }) {
 
         <ul className="kd-facts">
           <li>
-            <span className="kd-label kd-label-muted">When</span>
+            <span className={`kd-label kd-label-muted ${s.factLabel}`}><Clock className="ui-icon" weight="light" aria-hidden="true" />When</span>
             <span className="kd-num">
               {weekday(e.day)} {e.start}–{e.end}
             </span>
           </li>
           <li>
-            <span className="kd-label kd-label-muted">Where</span>
+            <span className={`kd-label kd-label-muted ${s.factLabel}`}><MapPin className="ui-icon" weight="light" aria-hidden="true" />Where</span>
             <span>{e.meetingPoint}</span>
           </li>
           <li>
-            <span className="kd-label kd-label-muted">Group</span>
+            <span className={`kd-label kd-label-muted ${s.factLabel}`}><UsersThree className="ui-icon" weight="light" aria-hidden="true" />Group</span>
             <span className="kd-num">
               {full ? `Full — ${e.capacity} going, waitlist open` : `${e.going} going — ${e.goingSolo} racing solo`}
             </span>

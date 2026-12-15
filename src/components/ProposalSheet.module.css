@@ -59,3 +59,9 @@
 .actions :global(.kd-btn) {
   text-decoration: none;
 }
+.factLabel {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: var(--space-2);
+}
