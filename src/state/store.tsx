@@ -10,6 +10,7 @@ export type SaveStatus = 'confirmed' | 'waitlist';
 export type ThemePref = 'system' | 'light' | 'dark';
 
 export interface DemoState {
+  meetup: 'none' | 'pending' | 'accepted' | 'declined';
   v: 1;
   onboarded: boolean;
   raceId: string;
@@ -28,6 +29,7 @@ export interface DemoState {
 
 export function initialState(): DemoState {
   return {
+    meetup: 'none',
     v: 1,
     onboarded: false,
     raceId: seed.user.raceId,

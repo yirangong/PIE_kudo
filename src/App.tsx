@@ -6,6 +6,7 @@ import { Onboarding } from './screens/Onboarding';
 import { RaceHome } from './screens/RaceHome';
 import { EventDetail } from './screens/EventDetail';
 import { Explore } from './screens/Explore';
+import { Runners } from './screens/Runners';
 import { People } from './screens/People';
 import { Host } from './screens/Host';
 import type { ReactNode } from 'react';
@@ -27,6 +28,7 @@ export function App() {
             <Route path="onboarding/:step" element={<Onboarding />} />
             <Route path="weekend" element={<Onboarded><RaceHome /></Onboarded>} />
             <Route path="explore" element={<Onboarded><Explore /></Onboarded>} />
+            <Route path="runners" element={<Onboarded><Runners /></Onboarded>} />
             <Route path="people" element={<Onboarded><People /></Onboarded>} />
             <Route path="event/:id" element={<EventDetail />} />
             <Route path="*" element={<Navigate to="/" replace />} />

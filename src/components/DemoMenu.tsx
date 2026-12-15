@@ -46,6 +46,7 @@ export function DemoMenu() {
         </button>
       </div>
       <ul className="menu-list">
+        {state.meetup !== 'none' && <li><button className="menu-item" onClick={() => {close(); navigate('/runners?event=ev-shakeout-regents&as=priya');}}>View as Priya</button></li>}
         <li>
           <button className="menu-item" onClick={skip}>
             <span className="body">Skip to the day before {first ? 'your first plan' : 'the race'}</span>

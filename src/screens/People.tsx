@@ -69,7 +69,8 @@ export function People() {
                 })}
               </ol>
 
-              {buddy && (
+              {state.meetup === 'accepted' && <p className="kd-prompt"><b>Your next race can wait.</b>Keep in touch with Priya even if your next race is undecided.</p>}
+              {buddy && state.meetup !== 'accepted' && (
                 <section className={`kd-proposal ${s.prompt}`} aria-label="Kudos suggestion">
                   <div className="kd-proposal-who">
                     <LaneMark />

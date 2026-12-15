@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Navigate, useNavigate, useParams } from 'react-router-dom';
+import { Link, Navigate, useNavigate, useParams } from 'react-router-dom';
 import { ArrowLeft } from '@phosphor-icons/react';
 import { Avatar, EventTitle } from '../components/Brand';
 import { Photo } from '../components/Photo';
@@ -97,8 +97,9 @@ export function EventDetail() {
           </div>
           <p className={`body-s muted ${s.where}`}>
             Meet at {e.meetingPoint}, {e.walkMinutes[state.profile.areaId] ?? '—'} minutes from your hotel.
-            {e.noDrop ? ' No-drop.' : ''} {e.goingSolo} racing solo.
+            {e.noDrop ? ' No-drop.' : ''} {e.goingSolo + Number(status === 'confirmed')} racing solo.
           </p>
+          {e.raceId === 'london-marathon-2027' && <Link className="kd-btn" to={'/runners?event='+e.id}>Meet the runners</Link>}
           {e.prompts.slice(0, 3).map((p) => (
             <p key={p.q} className="kd-prompt">
               <b>{p.q}</b>

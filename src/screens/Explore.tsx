@@ -26,6 +26,7 @@ export function Explore() {
           <h1 className={`headline ${s.title}`}>
             Every plan <em>this weekend</em>
           </h1>
+          {race.id === 'london-marathon-2027' && <p><Link className="kd-btn kd-btn-text" to="/runners">240 runners · Simulated weekend</Link></p>}
           <div className={s.filters} role="group" aria-label="Filter by type">
             {FILTERS.map((f) => (
               <button

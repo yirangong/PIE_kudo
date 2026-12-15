@@ -74,6 +74,7 @@ export function RaceHome() {
             {race.name} — {shortDate(race.raceDay)}
           </p>
           <h1 className={`display ${s.name}`}>{race.name}</h1>
+          {race.id === 'london-marathon-2027' && <p><Link className="kd-btn kd-btn-text" to="/runners">240 runners · Simulated weekend</Link></p>}
           <div className={s.count}>
             <p className="kd-stat">
               {days}

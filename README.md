@@ -47,3 +47,15 @@ The photo slots show the brand placeholder (PHOTO — 4:5). Drop real photos int
 ## Deploying
 
 `.github/workflows/deploy.yml` builds, tests and publishes to GitHub Pages on every push to `main`. Turn it on once in the repo: Settings → Pages → Source: GitHub Actions.
+
+## Share the simulated weekend
+
+Run `npm run build && python3 scripts/package-demo.py`. Send the resulting
+`dist/Kudos-demo.html` to a viewer. Open it in a desktop browser and choose
+**Try the Sofia & Priya demo**. Save a spot, open **Meet the runners**, invite
+Priya, and use **View as Priya** to reply. Return to Sofia and skip ahead to
+the People screen. Both roles share this browser's demo state.
+
+For self-hosting, serve the contents of dist from a static web server.
+For example, `python3 -m http.server 8080 --directory dist` serves the build
+on the host's port 8080. Viewers only need access to the served site.

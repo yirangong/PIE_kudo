@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { Avatar } from '../components/Brand';
 import { EventTitle } from '../components/Brand';
 import { hostById, seed } from '../data';
+import { runners } from '../data/runners';
 import { shortDate } from '../agent/time';
 import { useStore } from '../state/store';
 import s from './Host.module.css';
@@ -26,7 +27,7 @@ export function Host() {
 
   const sofiaIn = state.saved[ev.id] === 'confirmed';
   const named = [
-    ...seed.people.filter((p) => p.eventIds.includes(ev.id)).map((p) => ({ name: p.name, city: p.homeCity })),
+    ...runners.filter(p => p.events.includes(ev.id)).map(p => ({name:p.name, city:seed.people.find(named => named.id === p.id)?.homeCity ?? ''})),
     ...(sofiaIn ? [{ name: seed.user.name, city: seed.user.homeCity }] : []),
   ];
   const confirmed = ev.going + (sofiaIn ? 1 : 0);

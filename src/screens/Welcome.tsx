@@ -6,7 +6,7 @@ import s from './Welcome.module.css';
 
 export function Welcome() {
   const navigate = useNavigate();
-  const { state } = useStore();
+  const { state, update } = useStore();
   return (
     <>
       <div className="screen">
@@ -25,6 +25,10 @@ export function Welcome() {
         </div>
       </div>
       <div className="bar">
+        <button className="kd-btn kd-btn-text" onClick={() => {
+          update(s => ({...s, onboarded:true, raceId:'london-marathon-2027'}));
+          navigate('/runners?event=ev-shakeout-regents');
+        }}>Try the Sofia &amp; Priya demo</button>
         <button
           className="kd-btn kd-btn-lane kd-btn-block"
           onClick={() => navigate(state.onboarded ? '/weekend' : '/onboarding/1')}
