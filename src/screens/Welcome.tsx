@@ -1,4 +1,4 @@
-import { useNavigate } from 'react-router-dom';
+import { Navigate, useNavigate } from 'react-router-dom';
 import { Wordmark } from '../components/Brand';
 import { Photo } from '../components/Photo';
 import { useStore } from '../state/store';
@@ -7,6 +7,7 @@ import s from './Welcome.module.css';
 export function Welcome() {
   const navigate = useNavigate();
   const { state, update } = useStore();
+  if (state.onboarded) return <Navigate to="/weekend" replace />;
   return (
     <>
       <div className="screen">
@@ -27,13 +28,13 @@ export function Welcome() {
       <div className="bar">
         <button className="kd-btn kd-btn-text" onClick={() => {
           update(s => ({...s, onboarded:true, raceId:'london-marathon-2027'}));
-          navigate('/runners?event=ev-shakeout-regents');
+          navigate('/weekend');
         }}>Try the Sofia &amp; Priya demo</button>
         <button
           className="kd-btn kd-btn-lane kd-btn-block"
-          onClick={() => navigate(state.onboarded ? '/weekend' : '/onboarding/1')}
+          onClick={() => navigate('/onboarding/1')}
         >
-          {state.onboarded ? 'Back to my weekend' : 'Get started'}
+          Get started
         </button>
       </div>
     </>

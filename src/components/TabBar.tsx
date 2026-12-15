@@ -12,7 +12,7 @@ export function TabBar() {
   return (
     <nav className="tabs" aria-label="Main">
       {TABS.map((t) => (
-        <NavLink key={t.to} to={t.to} className={({ isActive }) => `tab${(isActive || (inRoster && t.to === '/explore')) ? ' active' : ''}`}>
+        <NavLink key={t.to} to={t.to} className={({ isActive }) => `tab${(isActive || (inRoster && t.to === '/people')) ? ' active' : ''}`}>
           <t.icon className="ui-icon" weight="light" aria-hidden="true" />
           <span className="kd-label">{t.label}</span>
         </NavLink>

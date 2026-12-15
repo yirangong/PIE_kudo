@@ -22,3 +22,5 @@ for (const event of seed.events.filter(e => e.raceId === seed.user.raceId)) {
     group.filter(r => r.events.length === 0).slice(0, target - named).forEach(r => r.events.push(event.id));
   }
 }
+
+export type Runner = (typeof runners)[number];

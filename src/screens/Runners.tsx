@@ -1,14 +1,15 @@
-import { useState } from 'react';
+import { AthleteBoard } from '../components/AthleteBoard';
 import { Link, useSearchParams } from 'react-router-dom';
-import { Check, Clock, MapPin } from '@phosphor-icons/react';
+import { Clock, MapPin } from '@phosphor-icons/react';
 import { Avatar, Wordmark } from '../components/Brand';
 import { runners, shakeout } from '../data/runners';
-import { eventsForRace, seed } from '../data';
+import { eventById, seed } from '../data';
 import { useStore } from '../state/store';
 import { TabBar } from '../components/TabBar';
 import s from './Runners.module.css';
 
 const priya = seed.people.find(person => person.id === 'priya')!;
+const shakeoutEvent = eventById(shakeout)!;
 const shakeoutUrl = '/runners?event=' + shakeout;
 
 function Meetup({ asPriya }: { asPriya: boolean }) {
@@ -68,8 +69,11 @@ function Meetup({ asPriya }: { asPriya: boolean }) {
             {asPriya ? 'Return to Sofia' : 'Demo · View as Priya'}
           </Link>
           {!asPriya && status === 'accepted' && (
-            <Link className="kd-btn kd-btn-outline" to="/people" onClick={() => update(st => ({
-              ...st, attended: [...new Set([...st.attended, shakeout])],
+            <Link className="kd-btn kd-btn-outline" to="/weekend" onClick={() => update(st => ({
+              ...st,
+              attended: [...new Set([...st.attended, shakeout])],
+              now: st.now && st.now.day + st.now.time > shakeoutEvent.day + shakeoutEvent.end
+                ? st.now : { day: shakeoutEvent.day, time: shakeoutEvent.end },
             }))}>Demo · After the shakeout</Link>
           )}
         </div>
@@ -83,11 +87,6 @@ export function Runners() {
   const [params, setParams] = useSearchParams();
   const event = params.get('event') ?? '';
   const asPriya = params.get('as') === 'priya' && event === shakeout && state.meetup !== 'none';
-  const [solo, setSolo] = useState(false);
-  const roster = runners.filter(r => (!event || r.events.includes(event)) && (!solo || r.solo));
-  const sofiaGoing = !!event && state.saved[event] === 'confirmed';
-  const shown = sofiaGoing ? [{ id: 'sofia', name: seed.user.name, pace: state.profile.easyPace, solo: true }, ...roster] : roster;
-
   return (
     <>
       <div className={`screen gutter ${s.screen}`}>
@@ -95,27 +94,7 @@ export function Runners() {
         <p className="kd-label muted">London Marathon · Simulated weekend</p>
         <h1 className={`headline ${s.heading}`}>{asPriya ? 'Priya’s weekend' : <>Meet the <em>runners</em></>}</h1>
         {event === shakeout && <Meetup asPriya={asPriya} />}
-        <div className={s.filters}>
-          <label className="kd-label" htmlFor="roster-event">Weekend plan</label>
-          <select id="roster-event" value={event} onChange={e => setParams(e.target.value ? { event: e.target.value } : {})}>
-            <option value="">All runners</option>
-            {eventsForRace(seed.user.raceId).map(e => <option key={e.id} value={e.id}>{e.title} {e.titleItalic}</option>)}
-          </select>
-          <div className={s.listHead}>
-            <p className="kd-label" aria-live="polite">{shown.length} runners</p>
-            <button className="kd-tag" aria-pressed={solo} onClick={() => setSolo(!solo)}>
-              {solo && <Check weight="light" aria-hidden="true" />} Arriving solo
-            </button>
-          </div>
-        </div>
-        <ul className={s.roster}>
-          {shown.map(r => (
-            <li key={r.id}>
-              <Avatar name={r.name} large />
-              <div><p className="title">{r.name}</p><p className="body-s muted kd-num">{r.pace} /km{r.solo && ' · Arriving solo'}</p></div>
-            </li>
-          ))}
-        </ul>
+        <AthleteBoard event={event} onEventChange={id => setParams(id ? { event: id } : {})} />
       </div>
       <TabBar />
     </>

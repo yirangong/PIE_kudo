@@ -13,7 +13,7 @@
   border-block: 1px solid var(--rule);
   background: var(--paper-raised);
 }
-.profile, .message, .roster li, .listHead, .status {
+.profile, .message, .status {
   display: flex;
   align-items: center;
   gap: var(--space-3);
@@ -42,39 +42,4 @@
 .demo {
   margin-top: var(--space-3);
   border-top: 1px solid var(--rule-soft);
-}
-.filters {
-  margin-top: var(--space-8);
-  display: grid;
-  gap: var(--space-2);
-}
-.filters select {
-  width: 100%;
-  min-width: 0;
-  min-height: var(--bar-h);
-  font: inherit;
-  color: var(--ink);
-  background: var(--paper-raised);
-  border: 1px solid var(--rule);
-  border-radius: var(--radius-none);
-  padding-inline: var(--space-3);
-}
-.listHead {
-  justify-content: space-between;
-  margin-block: var(--space-3) var(--space-2);
-}
-.listHead button {
-  display: inline-flex;
-  gap: var(--space-1);
-  align-items: center;
-}
-.roster {
-  padding: 0;
-  margin: 0;
-  list-style: none;
-  border-top: 1px solid var(--rule);
-}
-.roster li {
-  padding-block: var(--space-3);
-  border-bottom: 1px solid var(--rule-soft);
 }

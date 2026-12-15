@@ -1,4 +1,6 @@
-import { Link } from 'react-router-dom';
+import { useEffect, useRef, useState } from 'react';
+import { AthleteBoard } from '../components/AthleteBoard';
+import { Link, useSearchParams } from 'react-router-dom';
 import { ArrowRight, UserPlus, UserCheck } from '@phosphor-icons/react';
 import { Avatar, LaneMark, Wordmark } from '../components/Brand';
 import { TabBar } from '../components/TabBar';
@@ -9,6 +11,16 @@ import s from './People.module.css';
 
 export function People() {
   const { state, update, setDemoOpen } = useStore();
+  const [event, setEvent] = useState('');
+  const [params] = useSearchParams();
+  const board = useRef<HTMLElement>(null);
+  const connections = useRef<HTMLOListElement>(null);
+  useEffect(() => {
+    if (params.get('view') === 'board') board.current?.scrollIntoView({ block: 'start' });
+    if (params.get('view') === 'connections') connections.current?.scrollIntoView({ block: 'start' });
+  }, [params]);
+
+  const hasBoard = state.raceId === seed.user.raceId;
   const attended = state.attended.map((id) => eventById(id)).filter(Boolean);
   const people = seed.people.filter((p) => p.eventIds.some((id) => state.attended.includes(id)));
   const first = attended[0];
@@ -31,13 +43,15 @@ export function People() {
               <h1 className={`headline ${s.title}`}>
                 The people <em>you run with</em>
               </h1>
-              <p className={`quote muted ${s.empty}`}>
-                After your first plan, the people you met show up here.
-              </p>
-              <Link className={`kd-btn ${s.explore}`} to="/explore">Explore weekend plans <ArrowRight className="ui-icon" weight="light" aria-hidden="true" /></Link>
-              <button className={`kd-btn kd-btn-text ${s.demo}`} onClick={() => setDemoOpen(true)}>
-                Demo controls
-              </button>
+              {!hasBoard && <>
+                <p className={`quote muted ${s.empty}`}>
+                  After your first plan, the people you met show up here.
+                </p>
+                <Link className={`kd-btn ${s.explore}`} to="/explore">Explore weekend plans <ArrowRight className="ui-icon" weight="light" aria-hidden="true" /></Link>
+                <button className={`kd-btn kd-btn-text ${s.demo}`} onClick={() => setDemoOpen(true)}>
+                  Demo controls
+                </button>
+              </>}
             </>
           ) : (
             <>
@@ -47,7 +61,7 @@ export function People() {
               <h1 className={`headline ${s.title}`}>
                 Who would you <em>run with again?</em>
               </h1>
-              <ol className={`kd-lanes ${s.list}`}>
+              <ol ref={connections} className={`kd-lanes ${s.list}`}>
                 {people.map((p) => {
                   const on = !!state.keepInTouch[p.id];
                   return (
@@ -73,8 +87,7 @@ export function People() {
                 })}
               </ol>
 
-              {state.meetup === 'accepted' && <p className="kd-prompt"><b>Your next race can wait.</b>Keep in touch with Priya even if your next race is undecided.</p>}
-              {buddy && state.meetup !== 'accepted' && (
+              {buddy && (
                 <section className={`kd-proposal ${s.prompt}`} aria-label="Kudos suggestion">
                   <div className="kd-proposal-who">
                     <LaneMark />
@@ -102,6 +115,11 @@ export function People() {
               )}
             </>
           )}
+          {hasBoard && <section ref={board} className={s.board} aria-label="Full athlete board">
+            <h2 className="title">Running London with you</h2>
+            <p className="body-s muted">London Marathon · Simulated weekend</p>
+            <AthleteBoard event={event} onEventChange={setEvent} />
+          </section>}
           <div className={s.space} />
         </div>
       </div>

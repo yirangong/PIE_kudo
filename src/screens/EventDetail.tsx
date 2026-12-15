@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link, Navigate, useNavigate, useParams } from 'react-router-dom';
+import { Link, Navigate, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { ArrowLeft } from '@phosphor-icons/react';
 import { Avatar, EventTitle } from '../components/Brand';
 import { Photo } from '../components/Photo';
@@ -31,6 +31,7 @@ function icsFor(e: EventItem, hostName: string): string {
 
 export function EventDetail() {
   const { id } = useParams();
+  const { state: routeState } = useLocation();
   const navigate = useNavigate();
   const { state, update } = useStore();
   const [saving, setSaving] = useState(false);
@@ -131,6 +132,9 @@ export function EventDetail() {
       <div className="bar">
         {status ? (
           <div className={s.doneWrap}>
+            {status === 'confirmed' && routeState?.fromPriya && (
+              <Link className="kd-btn kd-btn-block" to={'/runners?event=' + e.id}>Meet Priya before the run</Link>
+            )}
             {justSaved ? <div className="finish-line" /> : null}
             <div className={`bar-row ${justSaved ? 'after-finish' : ''}`}>
               <span className={`kd-tag ${status === 'confirmed' ? 'kd-tag-go' : 'kd-tag-wait'}`} role="status">

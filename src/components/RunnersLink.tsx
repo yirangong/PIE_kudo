@@ -5,7 +5,7 @@ import { Avatar } from './Brand';
 
 export function RunnersLink() {
   return (
-    <Link className="runners-link" to="/runners">
+    <Link className="runners-link" to="/people">
       <span className="avatar-stack" aria-hidden="true">
         {runners.slice(0, 3).map(runner => <Avatar key={runner.id} name={runner.name} />)}
       </span>

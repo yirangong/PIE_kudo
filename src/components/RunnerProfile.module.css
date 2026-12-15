@@ -1,0 +1,26 @@
+.top, .identity, .plan {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+.identity {
+  justify-content: flex-start;
+}
+.pace {
+  margin-block: var(--space-4);
+}
+.plan {
+  padding-block: var(--space-3);
+  border-top: 1px solid var(--rule-soft);
+  text-decoration: none;
+}
+.plan span span {
+  display: block;
+}
+.plan:hover :global(.title) {
+  text-decoration: underline;
+}
+.identity ~ a:last-child {
+  margin-top: var(--space-3);
+}

@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Clock, MapPin, X } from '@phosphor-icons/react';
 import { EventTitle, LaneMark, Wordmark } from '../components/Brand';
-import { RunnersLink } from '../components/RunnersLink';
+import { WeekendCrowd } from '../components/WeekendCrowd';
 import { TabBar } from '../components/TabBar';
 import { ProposalSheet } from '../components/ProposalSheet';
 import { classify, type Timing } from '../agent/match';
@@ -80,7 +80,7 @@ export function RaceHome() {
             {race.name} — {shortDate(race.raceDay)}
           </p>
           <h1 className={`display ${s.name}`}>{race.name}</h1>
-          {race.id === 'london-marathon-2027' && <RunnersLink />}
+          {race.id === 'london-marathon-2027' && <WeekendCrowd />}
           <div className={s.count}>
             <p className="kd-stat">
               {days}
