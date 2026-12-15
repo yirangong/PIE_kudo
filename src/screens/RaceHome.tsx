@@ -77,9 +77,9 @@ export function RaceHome() {
 
         <div className="gutter">
           <p className="kd-label kd-num">
-            {race.name} — {shortDate(race.raceDay)}
+            {shortDate(race.raceDay)} · Race weekend
           </p>
-          <h1 className={`display ${s.name}`}>{race.name}</h1>
+          <h1 className={`headline ${s.name}`}>{race.name}</h1>
           {race.id === 'london-marathon-2027' && <WeekendCrowd />}
           <div className={s.count}>
             <p className="kd-stat">

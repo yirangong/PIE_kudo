@@ -46,7 +46,7 @@ export function initialState(): DemoState {
     attended: [],
     keepInTouch: {},
     asked: [],
-    theme: 'system',
+    theme: 'light',
     lastAdjust: null,
     reminderDismissed: false,
   };

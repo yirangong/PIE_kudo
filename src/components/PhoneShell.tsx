@@ -1,11 +1,12 @@
 import { useEffect } from 'react';
+import { BatteryFull, CellSignalFull, WifiHigh } from '@phosphor-icons/react';
 import { Outlet } from 'react-router-dom';
 import { useStore } from '../state/store';
 import { DemoMenu } from './DemoMenu';
 
-/** 390 × 844 on desktop, edge to edge on a phone. No drawn device chrome. */
+/** 390 × 844 on desktop, edge to edge on a phone. */
 export function PhoneShell() {
-  const { demoOpen, setDemoOpen } = useStore();
+  const { now, demoOpen, setDemoOpen } = useStore();
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -19,7 +20,12 @@ export function PhoneShell() {
   return (
     <div className="stage">
       <main className="phone">
+        <div className="preview-status" aria-hidden="true">
+          <time>{now.time}</time>
+          <span><CellSignalFull weight="fill" /><WifiHigh weight="bold" /><BatteryFull weight="fill" /></span>
+        </div>
         <Outlet />
+        <div className="preview-home" aria-hidden="true" />
         {demoOpen && <DemoMenu />}
       </main>
       <p className="stage-note body-s muted">

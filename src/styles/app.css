@@ -19,6 +19,13 @@
   --scrim: 0.32;
 }
 
+/* Mobile surfaces share the same neutral canvas, including standalone sheets. */
+:root, :root[data-theme] {
+  --paper: var(--app-canvas);
+  --paper-raised: var(--app-canvas);
+  --rule-soft: var(--app-divider);
+}
+
 html,
 body {
   overflow-x: clip;
@@ -92,11 +99,33 @@ p {
   position: relative;
   width: var(--frame-w);
   height: min(var(--frame-h), calc(100dvh - var(--space-16) - var(--bar-h)));
-  border: 1px solid var(--rule);
+  border: var(--space-1) solid var(--ink);
+  border-radius: var(--space-12);
   background: var(--paper);
   display: flex;
   flex-direction: column;
   overflow: hidden;
+}
+.preview-status {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--space-12);
+  padding: 0 var(--space-8);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.preview-status > span { display: flex; align-items: center; gap: var(--space-1); }
+.preview-status svg { width: var(--icon-s); height: var(--icon-s); }
+.preview-home {
+  flex: none;
+  align-self: center;
+  margin: var(--space-2) 0;
+  width: calc(var(--space-16) * 1.5);
+  height: var(--space-1);
+  background: var(--ink);
+  border-radius: var(--space-1);
 }
 .stage-note {
   display: flex;
@@ -112,8 +141,16 @@ p {
     width: 100%;
     height: 100dvh;
     border: 0;
+    border-radius: var(--radius-none);
+    padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
   }
-  .stage-note {
+  .sheet-layer {
+    padding: env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left);
+  }
+  .sheet-layer .sheet {
+    padding-bottom: calc(var(--space-6) + env(safe-area-inset-bottom));
+  }
+  .preview-status, .preview-home, .stage-note {
     display: none;
   }
 }
@@ -122,6 +159,7 @@ p {
   flex: 1;
   min-height: 0;
   overflow-y: auto;
+  overscroll-behavior-y: contain;
   overflow-x: clip;
 }
 .gutter {
@@ -260,34 +298,32 @@ p {
   object-fit: cover;
 }
 
-/* Bottom tabs */
+/* Bottom navigation stays in thumb reach as the screen scrolls. */
 .tabs {
   flex: none;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  border-top: 1px solid var(--rule);
+  border-top: 1px solid var(--rule-soft);
   background: var(--paper);
 }
 .tab {
-  gap: var(--space-2);
-  height: var(--bar-h);
+  min-height: calc(var(--bar-h) + var(--space-2));
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
+  gap: var(--space-1);
   text-decoration: none;
   color: var(--ink-muted);
 }
-.tab span {
-  padding-block: var(--space-1);
-  border-bottom: 2px solid transparent;
+.tab .ui-icon { width: var(--space-6); height: var(--space-6); }
+.tab .kd-label {
+  color: inherit;
+  text-transform: none;
+  letter-spacing: normal;
 }
-.tab:hover span {
-  color: var(--ink);
-}
-.tab.active span {
-  color: var(--ink);
-  border-bottom-color: var(--lane);
-}
+.tab:hover, .tab:focus-visible { color: var(--ink); }
+.tab.active { color: var(--lane); }
 
 /* Sheets: slide up 8px and fade, 200ms ease-out. */
 .sheet-layer {
@@ -310,12 +346,14 @@ p {
 .sheet {
   position: relative;
   max-height: 92%;
+  overscroll-behavior: contain;
+  border-start-start-radius: var(--space-6);
+  border-start-end-radius: var(--space-6);
   overflow-y: auto;
   animation: slide-up var(--dur) var(--ease-out);
 }
 .sheet-plain {
   background: var(--paper-raised);
-  border-top: 1px solid var(--rule);
   padding: var(--space-6) var(--space-4);
 }
 @keyframes slide-up {

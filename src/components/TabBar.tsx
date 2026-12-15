@@ -1,5 +1,5 @@
 import { CalendarBlank, Compass, UsersThree } from '@phosphor-icons/react';
-import { NavLink, useMatch } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 
 const TABS = [
   { to: '/weekend', label: 'Weekend', icon: CalendarBlank },
@@ -8,15 +8,19 @@ const TABS = [
 ];
 
 export function TabBar() {
-  const inRoster = useMatch('/runners');
+  const { pathname } = useLocation();
+  const section = pathname === '/runners' ? '/people' : pathname;
   return (
     <nav className="tabs" aria-label="Main">
-      {TABS.map((t) => (
-        <NavLink key={t.to} to={t.to} className={({ isActive }) => `tab${(isActive || (inRoster && t.to === '/people')) ? ' active' : ''}`}>
-          <t.icon className="ui-icon" weight="light" aria-hidden="true" />
-          <span className="kd-label">{t.label}</span>
-        </NavLink>
-      ))}
+      {TABS.map(({ to, label, icon: Icon }) => {
+        const active = section === to;
+        return (
+          <Link key={to} to={to} aria-current={active ? 'location' : undefined} className={active ? 'tab active' : 'tab'}>
+            <Icon className="ui-icon" weight={active ? 'regular' : 'light'} aria-hidden="true" />
+            <span className="kd-label">{label}</span>
+          </Link>
+        );
+      })}
     </nav>
   );
 }

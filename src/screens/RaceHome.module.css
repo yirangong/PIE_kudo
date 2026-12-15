@@ -2,7 +2,7 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding-block: var(--space-4) var(--space-8);
+  padding-block: var(--space-3) var(--space-4);
 }
 .name {
   margin-top: var(--space-2);
@@ -14,7 +14,7 @@
   gap: var(--space-6);
   margin-top: var(--space-6);
   padding-bottom: var(--space-6);
-  border-bottom: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule-soft);
 }
 .countNote {
   margin-left: auto;
@@ -27,9 +27,9 @@
   align-items: center;
   gap: var(--space-3);
   width: 100%;
-  margin-top: var(--space-8);
+  margin-top: var(--space-2);
   padding: var(--space-4);
-  background: var(--lane-soft);
+  background: var(--paper);
   border: 0;
   text-align: left;
   cursor: pointer;
@@ -46,7 +46,7 @@
   margin: 0 var(--space-4) var(--space-8);
   background: var(--paper-raised);
   border-top: 1px solid var(--rule);
-  border-bottom: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule-soft);
   padding: 0 0 var(--space-4) var(--space-4);
 }
 .reminderTop {

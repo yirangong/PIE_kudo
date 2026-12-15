@@ -1,5 +1,7 @@
 /* Kudos — generated from tokens.json */
 :root, [data-theme="light"] {
+  --app-canvas: #ffffff;
+  --app-divider: #dedee3;
   --paper: #f4f1ea;
   --paper-raised: #fbfaf6;
   --ink: #111111;
@@ -15,6 +17,8 @@
   --focus-ring: var(--ink);
 }
 [data-theme="dark"] {
+  --app-canvas: #0e0e0e;
+  --app-divider: #38383c;
   --paper: #0e0e0e;
   --paper-raised: #181818;
   --ink: #f4f1ea;
