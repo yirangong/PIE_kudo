@@ -55,3 +55,39 @@
 .body { font-family: var(--font-sans); font-size: 16px; line-height: 24px; font-weight: 400; }
 .body-s { font-family: var(--font-sans); font-size: 14px; line-height: 20px; font-weight: 400; }
 .label { font-family: var(--font-sans); font-size: 11px; line-height: 16px; font-weight: 600; letter-spacing: 0.14em; }
+
+/* Race-weekend palette. Bright fills always carry espresso lettering. */
+:root {
+  --espresso: #191505;
+  --white: #fff;
+  --concrete: #c2c1bd;
+  --mist: #e5dfd7;
+  --sky: #94e8fa;
+  --ice: #50d9fc;
+  --orchid: #dc8bfa;
+  --hot: #fc3452;
+  --orange: #ff681c;
+  --butter: #ffcb70;
+  --pill: 999px;
+  --dots: radial-gradient(circle, #19150524 1px, transparent 1.3px) 0 0 / 22px 22px;
+  --sun: radial-gradient(circle, var(--orchid) 20%, var(--hot) 46%, var(--orange) 69%);
+  --frost: radial-gradient(circle, var(--white), var(--sky) 54%, var(--ice));
+  --lane: var(--orchid);
+  --on-lane: var(--espresso);
+}
+:root[data-theme="light"], :root:not([data-theme]) {
+  --app-canvas: #faf9f6;
+  --paper: var(--app-canvas);
+  --paper-raised: var(--white);
+  --ink: var(--espresso);
+  --rule: var(--espresso);
+  --rule-soft: #d9d6cd;
+  --lane-soft: #f6ebfc;
+  --stage: #e4e2dc;
+}
+:root[data-theme="dark"] {
+  --lane: var(--orchid);
+  --on-lane: var(--espresso);
+  --lane-soft: #292031;
+  --stage: #252422;
+}

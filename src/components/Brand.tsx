@@ -50,7 +50,7 @@ export function EventTitle({ title, italic }: { title: string; italic: string })
 export function Avatar({ name, large }: { name: string; large?: boolean }) {
   const words = name.trim().split(/\s+/);
   const initials = words[0].charAt(0) + (words.length > 1 ? words[words.length - 1].charAt(0) : '');
-  const tone = Array.from(name).reduce((sum, letter) => sum + letter.charCodeAt(0), 0) % 3;
+  const tone = Array.from(name).reduce((sum, letter) => sum + letter.charCodeAt(0), 0) % 4;
   return (
     <span data-tone={tone} className={`avatar${large ? ' large' : ''}`} aria-hidden="true">
       {initials.toUpperCase()}
