@@ -13,10 +13,10 @@ export function DemoMenu() {
 
   const upcoming = Object.keys(state.saved)
     .map((id) => eventById(id))
-    .filter((e) => e && state.saved[e.id] === 'confirmed')
+    .filter((e) => e && e.raceId === race.id && state.saved[e.id] === 'confirmed')
     .sort((a, b) => (a!.day + a!.start).localeCompare(b!.day + b!.start));
   const first = upcoming[0];
-  const shakeout = Object.keys(state.saved).find((id) => eventById(id)?.format === 'shakeout');
+  const shakeout = upcoming.find(e => e?.format === 'shakeout')?.id;
 
   const skip = () => {
     const day = first ? addDays(first.day, -1) : addDays(race.raceDay, -3);
@@ -25,7 +25,8 @@ export function DemoMenu() {
     navigate('/weekend');
   };
   const attend = () => {
-    const id = shakeout ?? first?.id ?? 'ev-shakeout-regents';
+    const id = shakeout ?? first?.id;
+    if (!id) return;
     update((s) => ({ ...s, attended: s.attended.includes(id) ? s.attended : [...s.attended, id] }));
     close();
     navigate('/people');
@@ -54,9 +55,9 @@ export function DemoMenu() {
           </button>
         </li>
         <li>
-          <button className="menu-item" onClick={attend}>
+          <button className="menu-item" disabled={!first} onClick={attend}>
             <span className="body">Mark the {shakeout ? 'shakeout' : 'first plan'} attended</span>
-            <span className="kd-label">Attended</span>
+            <span className="kd-label">{first ? 'Attended' : 'Save a spot first'}</span>
           </button>
         </li>
         <li>

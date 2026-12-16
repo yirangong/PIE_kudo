@@ -10,6 +10,7 @@ export type SaveStatus = 'confirmed' | 'waitlist';
 export type ThemePref = 'system' | 'light' | 'dark';
 
 export interface DemoState {
+  coffeeInvites: Record<string, 'pending' | 'accepted' | 'declined'>;
   meetup: 'none' | 'pending' | 'accepted' | 'declined';
   v: 1;
   onboarded: boolean;
@@ -29,6 +30,7 @@ export interface DemoState {
 
 export function initialState(): DemoState {
   return {
+    coffeeInvites: {},
     meetup: 'none',
     v: 1,
     onboarded: false,

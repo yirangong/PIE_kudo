@@ -43,9 +43,9 @@
   padding: var(--space-1);
   min-width: var(--bar-h);
 }
-.runner[data-runner='priya'] { left: 27%; top: 49%; }
-.runner[data-runner='jonas'] { left: 70%; top: 24%; }
-.runner[data-runner='ade'] { left: 72%; top: 73%; }
+.runner[data-slot='0'] { left: 27%; top: 49%; }
+.runner[data-slot='1'] { left: 70%; top: 24%; }
+.runner[data-slot='2'] { left: 72%; top: 73%; }
 .runner:focus-visible { outline-color: var(--focus-ring); }
 .runner:hover .name, .runner:focus-visible .name { text-decoration: underline; }
 .portraits {
@@ -62,7 +62,7 @@
   line-height: 1.15;
 }
 .name { font-family: var(--font-serif); font-size: var(--space-6); }
-.detail { font-size: var(--space-3); }
+.detail { white-space: nowrap; font-size: var(--space-3); }
 .relationship, .footer, .footer a {
   display: flex;
   align-items: center;
@@ -89,4 +89,14 @@
 }
 @keyframes settle {
   from { transform: translateY(calc(-1 * var(--space-2))); }
+}
+button.relationship {
+  background: none;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  width: 100%;
+  padding-inline: 0;
+  border: 0;
+  border-bottom: 1px solid var(--rule-soft);
 }

@@ -35,5 +35,5 @@ export const raceNameFromId = (id: string): string =>
   id
     .replace(/-\d{4}$/, '')
     .split('-')
-    .map((w) => w[0].toUpperCase() + w.slice(1))
+    .map((w) => w === 'hyrox' ? 'HYROX' : w[0].toUpperCase() + w.slice(1))
     .join(' ');

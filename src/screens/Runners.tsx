@@ -83,16 +83,17 @@ function Meetup({ asPriya }: { asPriya: boolean }) {
 }
 
 export function Runners() {
-  const { state } = useStore();
+  const { state, race } = useStore();
   const [params, setParams] = useSearchParams();
-  const event = params.get('event') ?? '';
+  const plan = eventById(params.get('event') ?? '');
+  const event = plan?.raceId === race.id ? plan.id : '';
   const asPriya = params.get('as') === 'priya' && event === shakeout && state.meetup !== 'none';
   return (
     <>
       <div className={`screen gutter ${s.screen}`}>
         <header className={s.header}><Wordmark /></header>
-        <p className="kd-label muted">London Marathon · Simulated weekend</p>
-        <h1 className={`headline ${s.heading}`}>{asPriya ? 'Priya’s weekend' : <>Meet the <em>runners</em></>}</h1>
+        <p className="kd-label muted">{race.name} · Simulated weekend</p>
+        <h1 className={`headline ${s.heading}`}>{asPriya ? 'Priya’s weekend' : <>Meet the <em>athletes</em></>}</h1>
         {event === shakeout && <Meetup asPriya={asPriya} />}
         <AthleteBoard event={event} onEventChange={id => setParams(id ? { event: id } : {})} />
       </div>

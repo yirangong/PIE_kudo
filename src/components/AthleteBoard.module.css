@@ -51,3 +51,13 @@ button.rowButton { cursor: pointer; }
 .rowButton:hover :global(.title) { text-decoration: underline; }
 
 .rowButton > span > span { display: block; }
+.tags {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-1);
+}
+.tags button {
+  padding-inline: var(--space-1);
+  text-wrap: balance;
+  min-height: var(--space-8);
+}

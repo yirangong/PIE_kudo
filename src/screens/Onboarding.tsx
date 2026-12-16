@@ -56,7 +56,7 @@ export function Onboarding() {
           {step === 1 && (
             <>
               <h1 className="headline">
-                Which race <em>are you running?</em>
+                Which race <em>brings you here?</em>
               </h1>
               <ol className="kd-lanes" role="radiogroup" aria-label="Race">
                 {seed.races.map((r, n) => (

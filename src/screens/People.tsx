@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { AthleteBoard } from '../components/AthleteBoard';
-import { Link, useSearchParams } from 'react-router-dom';
-import { ArrowRight, UserPlus, UserCheck } from '@phosphor-icons/react';
+import { useSearchParams } from 'react-router-dom';
+import { UserPlus, UserCheck } from '@phosphor-icons/react';
 import { Avatar, LaneMark, Wordmark } from '../components/Brand';
 import { TabBar } from '../components/TabBar';
 import { eventById, raceNameFromId, seed } from '../data';
@@ -10,7 +10,7 @@ import { useStore } from '../state/store';
 import s from './People.module.css';
 
 export function People() {
-  const { state, update, setDemoOpen } = useStore();
+  const { state, update, race } = useStore();
   const [event, setEvent] = useState('');
   const [params] = useSearchParams();
   const board = useRef<HTMLElement>(null);
@@ -20,7 +20,6 @@ export function People() {
     if (params.get('view') === 'connections') connections.current?.scrollIntoView({ block: 'start' });
   }, [params]);
 
-  const hasBoard = state.raceId === seed.user.raceId;
   const attended = state.attended.map((id) => eventById(id)).filter(Boolean);
   const people = seed.people.filter((p) => p.eventIds.some((id) => state.attended.includes(id)));
   const first = attended[0];
@@ -41,17 +40,8 @@ export function People() {
             <>
               <p className="kd-label">People</p>
               <h1 className={`headline ${s.title}`}>
-                The people <em>you run with</em>
+                Meet the <em>athletes</em>
               </h1>
-              {!hasBoard && <>
-                <p className={`quote muted ${s.empty}`}>
-                  After your first plan, the people you met show up here.
-                </p>
-                <Link className={`kd-btn ${s.explore}`} to="/explore">Explore weekend plans <ArrowRight className="ui-icon" weight="light" aria-hidden="true" /></Link>
-                <button className={`kd-btn kd-btn-text ${s.demo}`} onClick={() => setDemoOpen(true)}>
-                  Demo controls
-                </button>
-              </>}
             </>
           ) : (
             <>
@@ -59,7 +49,7 @@ export function People() {
                 From your {first.format === 'shakeout' ? 'shakeout' : 'plan'} — {shortDate(first.day)}
               </p>
               <h1 className={`headline ${s.title}`}>
-                Who would you <em>run with again?</em>
+                Who would you <em>{first.format === 'shakeout' ? 'run with' : 'meet'} again?</em>
               </h1>
               <ol ref={connections} className={`kd-lanes ${s.list}`}>
                 {people.map((p) => {
@@ -115,11 +105,11 @@ export function People() {
               )}
             </>
           )}
-          {hasBoard && <section ref={board} className={s.board} aria-label="Full athlete board">
-            <h2 className="title">Running London with you</h2>
-            <p className="body-s muted">London Marathon · Simulated weekend</p>
+          <section ref={board} className={s.board} aria-label="Full athlete board">
+            <h2 className="title">London locals and visiting athletes</h2>
+            <p className="body-s muted">{race.name} · Simulated weekend</p>
             <AthleteBoard event={event} onEventChange={setEvent} />
-          </section>}
+          </section>
           <div className={s.space} />
         </div>
       </div>

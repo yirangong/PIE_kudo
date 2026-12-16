@@ -37,9 +37,9 @@ export function Explore() {
           <h1 className={`headline ${s.title}`}>
             Every plan <em>this weekend</em>
           </h1>
-          {race.id === 'london-marathon-2027' && <RunnersLink />}
+          <RunnersLink />
           <div className={s.filters} role="group" aria-label="Filter by type">
-            {FILTERS.map((f) => (
+            {FILTERS.filter(f => all.some(e => e.tags.includes(f.id))).map((f) => (
               <button
                 key={f.id}
                 className="kd-tag"

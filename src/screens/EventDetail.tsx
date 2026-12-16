@@ -98,9 +98,9 @@ export function EventDetail() {
           </div>
           <p className={`body-s muted ${s.where}`}>
             Meet at {e.meetingPoint}, {e.walkMinutes[state.profile.areaId] ?? '—'} minutes from your hotel.
-            {e.noDrop ? ' No-drop.' : ''} {e.goingSolo + Number(status === 'confirmed')} racing solo.
+            {e.distanceKm > 0 && e.noDrop ? ' No-drop.' : ''} {e.goingSolo + Number(status === 'confirmed')} arriving solo.
           </p>
-          {e.raceId === 'london-marathon-2027' && <Link className="kd-btn" to={'/runners?event='+e.id}>Meet the runners</Link>}
+          <Link className="kd-btn" to={'/runners?event='+e.id}>Meet the athletes</Link>
           {e.prompts.slice(0, 3).map((p) => (
             <p key={p.q} className="kd-prompt">
               <b>{p.q}</b>

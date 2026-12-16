@@ -34,6 +34,15 @@ npm run dev
 4. Demo controls: "Skip to the day before" shows tomorrow's reminder from Maya.
 5. Demo controls: "Mark the shakeout attended", then PEOPLE: keep in touch, and ASK PRIYA about Berlin.
 
+## London community demo
+
+1. Start the Sofia and Priya demo. On Weekend, open James Chen. He trains for HYROX in London and is cheering at the marathon.
+2. Choose **Invite James to coffee**. Reply as James in the simulation. Close his profile and reopen **Coffee with James** on Weekend. The invitation and the café RSVP are separate.
+3. Open **See all athletes**. Combine **London locals** and **HYROX**, then switch to **Racing with you**. Amara competes in both sports.
+4. Reset and choose HYROX London. Open Mia, a visiting singles athlete, or Ade, a local runner. Explore coffee and recovery to see who’s going that weekend.
+
+The two weekends have separate dates and rosters. All invitations, replies and bookings stay in the current browser.
+
 ## Demo controls and reset
 
 - Open them with the "Demo controls" link under the phone frame, by holding the wordmark, or with Shift+D.

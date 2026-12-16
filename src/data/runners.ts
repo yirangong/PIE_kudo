@@ -46,6 +46,10 @@ for (const race of seed.races) {
   }
 }
 
+export function coffeeInviteKey(eventId: string | undefined, athleteId: string) {
+  return eventId + '/' + athleteId;
+}
+
 export function contextFor(r: Runner, race: Race) {
   const local = r.homeCity === race.city;
   if (r.upcomingRaces.includes(race.id)) return local ? 'London local · Racing with you' : 'Racing with you';

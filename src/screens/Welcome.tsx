@@ -21,7 +21,7 @@ export function Welcome() {
           </h1>
           <p className="body">
             Tell Kudos when you race, your pace and what you're up for. It finds a shakeout or a coffee
-            with other solo runners nearby, and saves your spot when you say yes.
+            with other solo athletes nearby, and saves your spot when you say yes.
           </p>
         </div>
       </div>
