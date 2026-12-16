@@ -1,3 +1,4 @@
+import { MeetingPoint } from '../components/MeetingPoint';
 import { Attendees, WeekendBib } from '../components/WeekendKit';
 import { useState } from 'react';
 import { Link, Navigate, useLocation, useNavigate, useParams } from 'react-router-dom';
@@ -107,11 +108,11 @@ export function EventDetail() {
               </div>
             ))}
           </div>
-          <p className={`body-s muted ${s.where}`}>
-            Meet at {e.meetingPoint}, {e.walkMinutes[state.profile.areaId] ?? '—'} minutes from your hotel.
-            {e.distanceKm > 0 && e.noDrop ? ' No-drop.' : ''} {e.goingSolo + Number(status === 'confirmed')} arriving solo.
+          <div className={s.where}><MeetingPoint event={e} /></div>
+          <p className="body-s muted">
+            {e.distanceKm > 0 && e.noDrop ? 'No-drop. ' : ''}{e.goingSolo + Number(status === 'confirmed')} arriving solo.
           </p>
-          <Link className="kd-btn kd-btn-outline" to={'/runners?event='+e.id}><Attendees id={e.id} />Meet the athletes</Link>
+          <Link className="kd-btn kd-btn-outline" state={{ fromEvent: true }} to={'/runners?event='+e.id}><Attendees id={e.id} />Meet the athletes</Link>
           {e.prompts.slice(0, 3).map((p) => (
             <p key={p.q} className="kd-prompt">
               <b>{p.q}</b>
@@ -151,7 +152,7 @@ export function EventDetail() {
         ) : status ? (
           <div className={s.doneWrap}>
             {!started && status === 'confirmed' && routeState?.fromPriya && (
-              <Link className="kd-btn kd-btn-block" to={'/runners?event=' + e.id}>Meet Priya before the run</Link>
+              <Link className="kd-btn kd-btn-block" state={{ fromEvent: true }} to={'/runners?event=' + e.id}>Meet Priya before the run</Link>
             )}
             {justSaved && <div className="finish-line" />}
             {justSaved && status === 'confirmed' && <WeekendBib />}

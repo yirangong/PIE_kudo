@@ -14,6 +14,7 @@
 .where {
   margin-block: var(--space-4);
 }
+.where + p { margin-bottom: var(--space-2); }
 .sponsor,
 .warn {
   display: flex;

@@ -1,10 +1,11 @@
+import { MeetingPoint } from './MeetingPoint';
 import { Attendees, WeekendBib } from './WeekendKit';
 import { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Clock, MapPin, UsersThree, X } from '@phosphor-icons/react';
+import { Clock, UsersThree, X } from '@phosphor-icons/react';
 import { Sheet } from './Sheet';
 import { EventTitle, LaneMark } from './Brand';
-import { BOOST_NOTES, DECLINE_REASONS, match, type Boost, type Proposal } from '../agent/match';
+import { BOOST_NOTES, DECLINE_REASONS, match, whyItFits, type Boost, type Proposal } from '../agent/match';
 import { weekday } from '../agent/time';
 import { eventsForRace } from '../data';
 import { reserve, useStore } from '../state/store';
@@ -136,7 +137,7 @@ export function ProposalSheet({ onClose }: { onClose: () => void }) {
         <h3>
           <EventTitle title={e.title} italic={e.titleItalic} />
         </h3>
-        <p>{p.why}</p>
+        <p>{whyItFits(p.reasons.slice(0, 2).filter(reason => !reason.endsWith('minutes from your hotel')))}</p>
 
         <ul className="kd-facts">
           <li>
@@ -145,10 +146,7 @@ export function ProposalSheet({ onClose }: { onClose: () => void }) {
               {weekday(e.day)} {e.start}–{e.end}
             </span>
           </li>
-          <li>
-            <span className={`kd-label kd-label-muted ${s.factLabel}`}><MapPin className="ui-icon" weight="light" aria-hidden="true" />Where</span>
-            <span>{e.meetingPoint}</span>
-          </li>
+          <li><MeetingPoint event={e} /></li>
           <li>
             <span className={`kd-label kd-label-muted ${s.factLabel}`}><UsersThree className="ui-icon" weight="light" aria-hidden="true" />Group</span>
             <span className="kd-num">
