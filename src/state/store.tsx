@@ -1,3 +1,4 @@
+import type { Conversation } from '../agent/planner';
 import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from 'react';
 import { seed, raceById, eventsForRace } from '../data';
 import { shakeout } from '../data/runners';
@@ -11,6 +12,7 @@ export type SaveStatus = 'confirmed' | 'waitlist';
 export type ThemePref = 'system' | 'light' | 'dark';
 
 export interface DemoState {
+  chats: Record<string, Conversation>;
   raceTimes: Record<string, { start: string; end: string }>;
   coffeeInvites: Record<string, 'pending' | 'accepted' | 'declined'>;
   meetup: 'none' | 'pending' | 'accepted' | 'declined';
@@ -32,6 +34,7 @@ export interface DemoState {
 
 export function initialState(): DemoState {
   return {
+    chats: {},
     raceTimes: {},
     coffeeInvites: {},
     meetup: 'none',
