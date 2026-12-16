@@ -76,15 +76,9 @@ export function DemoMenu() {
           </div>
         </li>
         <li>
-          <button
-            className="menu-item"
-            onClick={() => {
-              close();
-              navigate('/host');
-            }}
-          >
-            <span className="body">Open the host dashboard</span>
-            <span className="kd-label">Host</span>
+          <button className="menu-item muted" disabled>
+            <span className="body">Host dashboard</span>
+            <span className="kd-label muted">Not yet open</span>
           </button>
         </li>
         <li>

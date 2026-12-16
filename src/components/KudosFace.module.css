@@ -1,0 +1,25 @@
+.face {
+  display: inline-flex;
+  width: var(--face-size,var(--space-12));
+  aspect-ratio: 1;
+  flex: none;
+  border-radius: var(--radius-avatar);
+  background: var(--sun);
+  color: var(--espresso);
+  transform: rotate(-12deg);
+}
+.face svg { width: 100%; }
+.eyes { transform-origin: 50% 39%; }
+@media (prefers-reduced-motion: no-preference) {
+  .face { animation: hello .55s var(--ease-out) both; }
+  .eyes { animation: blink 5s infinite; }
+  .face[data-mood=thinking] { animation: ponder .72s infinite alternate ease-in-out; }
+  .face[data-mood=thinking] .eyes { animation: search .72s infinite alternate ease-in-out; }
+  .face[data-mood=party] { animation: hop .45s ease-in-out 2; }
+  a:hover .face { rotate: 12deg; transition: rotate .25s; }
+}
+@keyframes blink { 0%,45%,49%,100% { scale: 1; } 47% { scale: 1 .08; } }
+@keyframes hello { from { scale: .6; rotate: -32deg; } 65% { scale: 1.06; } }
+@keyframes ponder { to { rotate: 23deg; translate: 0 -8%; } }
+@keyframes search { from { translate: -5% 0; } to { translate: 5% 0; } }
+@keyframes hop { 50% { translate: 0 -20%; rotate: 20deg; } }

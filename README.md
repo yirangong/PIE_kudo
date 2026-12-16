@@ -27,6 +27,15 @@ npm run dev
 
 Run `npm test` for matching, roster, seed and RSVP checks. Run `npm run build` for the static site in `dist/` and `npm run preview` to review it locally. Keep recordings in `artifacts/demo-videos/` so rebuilds leave them intact.
 
+## Ask Kudos demo
+
+1. Start the Sofia & Priya demo. Tap the orange **Ask Kudos** character, then **Plan my weekend**.
+2. Open Amara’s name on Sunday coffee to see the Copenhagen connection. Close the profile.
+3. Type “I’ll finish closer to 4:30 and Saturday I’d rather stay in.” Friday stays. Pasta and coffee drop out of the draft. Monday recovery is waitlist only.
+4. Say “Yes please” to include the waitlist. **Review plan** shows the proposed finish time, prices and RSVP types. Confirm to update Weekend. Existing bookings need separate cancellation through their event pages.
+
+The local demo interprets requests about supported activities, arrival days, finish times, hotel areas, walking limits, group size, cost and shared connections. It uses the simulated schedule and saves chat history per race in this browser. No external chat service is used. New chat clears the conversation and keeps the athlete’s saved plans and crew.
+
 ## Demo script (under 2 minutes)
 
 1. Welcome: GET STARTED. Onboarding is pre-filled with Sofia's profile, so tap through all three steps.
@@ -47,7 +56,7 @@ The two weekends have separate dates and rosters. All invitations, replies and b
 ## Demo controls and reset
 
 - Open them with the "Demo controls" link under the phone frame, by holding the wordmark, or with Shift+D.
-- They skip to the day before your first plan, mark a plan attended, switch Light / Night, open the host dashboard (`#/host`), and reset the demo.
+- They skip to the day before your first plan, mark a plan attended, switch Light / Night and reset the demo.
 - Add `?reset=1` to the URL to start over. State lives in `localStorage` under `kudos:v1`.
 
 ## Recommendations and RSVPs
@@ -56,7 +65,7 @@ The two weekends have separate dates and rosters. All invitations, replies and b
 - For HYROX London, use Shoreditch. Save the primer and join the recovery waitlist. Marylebone is closer to coffee.
 - On either weekend, open **Edit race times** or **Edit wave times**. A 16:30 finish conflicts with afternoon coffee. Existing RSVPs stay visible with a warning.
 - Open a saved event to cancel or leave its waitlist before it starts. Explore lets you rebook. Calendar files already downloaded are separate.
-- Shift+D opens the demo controls. The host dashboard shows each event's confirmed and waitlisted totals for the selected weekend.
+- Shift+D opens the demo controls. The host dashboard is closed for this demo.
 
 Welcome and event pages use the race dates and activity details directly, without photo placeholders.
 

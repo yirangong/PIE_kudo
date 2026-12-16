@@ -1,7 +1,7 @@
 import { ClockDigits, WeekendBib } from '../components/WeekendKit';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Clock, MapPin, X } from '@phosphor-icons/react';
+import { ArrowUpRight, Clock, MapPin, X } from '@phosphor-icons/react';
 import { EventTitle, LaneMark, Wordmark } from '../components/Brand';
 import { RaceTimes } from '../components/RaceTimes';
 import { WeekendCrowd } from '../components/WeekendCrowd';
@@ -114,7 +114,10 @@ export function RaceHome() {
           {plans.length === 0 ? (
             <div className="section">
               <p className="kd-label">Your weekend</p>
-              <p className={`quote ${s.empty}`}>Nothing saved yet. Kudos asks before it books anything.</p>
+              <Link className={s.empty} to="/ask">
+                <span className="title">{state.chats[race.id]?.turns.length ? 'Continue planning with Kudos' : 'Plan my weekend with Kudos'}</span>
+                <ArrowUpRight className="ui-icon" />
+              </Link>
             </div>
           ) : (
             GROUPS.map((g) => {
