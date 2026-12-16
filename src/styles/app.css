@@ -291,13 +291,6 @@ p {
   height: var(--avatar-l);
 }
 
-.photo-img {
-  aspect-ratio: 4 / 5;
-  width: 100%;
-  display: block;
-  object-fit: cover;
-}
-
 /* Bottom navigation stays in thumb reach as the screen scrolls. */
 .tabs {
   flex: none;
@@ -347,8 +340,7 @@ p {
   position: relative;
   max-height: 92%;
   overscroll-behavior: contain;
-  border-start-start-radius: var(--space-6);
-  border-start-end-radius: var(--space-6);
+  border-radius: var(--radius-none);
   overflow-y: auto;
   animation: slide-up var(--dur) var(--ease-out);
 }

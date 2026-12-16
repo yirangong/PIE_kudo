@@ -17,6 +17,12 @@
   border-bottom: 1px solid var(--rule-soft);
 }
 .countNote {
+  background: none;
+  color: var(--ink);
+  border: 0;
+  cursor: pointer;
+  padding: 0;
+  min-height: var(--bar-h);
   margin-left: auto;
   text-align: right;
   max-width: 40%;

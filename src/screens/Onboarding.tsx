@@ -65,7 +65,10 @@ export function Onboarding() {
                       className="lane-row"
                       role="radio"
                       aria-checked={state.raceId === r.id}
-                      onClick={() => update((st) => ({ ...st, raceId: r.id, declined: [], lastAdjust: null, now: null }))}
+                      onClick={() => update(st => st.raceId === r.id ? st : ({
+                        ...st, raceId: r.id, declined: [], lastAdjust: null, now: null,
+                        profile: { ...st.profile, boosts: [], tags: r.type === 'hyrox' ? ['warm-up', 'coffee-after'] : [...seed.user.tags] },
+                      }))}
                     >
                       <span className="kd-label kd-num">{String(n + 1).padStart(2, '0')}</span>
                       <span className="t title">{r.name}</span>

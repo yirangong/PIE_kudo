@@ -23,7 +23,7 @@ export function Sheet({
     const focusables = () =>
       Array.from(
         el?.querySelectorAll<HTMLElement>(
-          'button:not([disabled]), a[href], input, [tabindex]:not([tabindex="-1"])',
+          'button:not([disabled]), a[href], input, select, [tabindex]:not([tabindex="-1"])',
         ) ?? [],
       );
     focusables()[0]?.focus();

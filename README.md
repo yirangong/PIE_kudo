@@ -49,9 +49,15 @@ The two weekends have separate dates and rosters. All invitations, replies and b
 - They skip to the day before your first plan, mark a plan attended, switch Light / Night, open the host dashboard (`#/host`), and reset the demo.
 - Add `?reset=1` to the URL to start over. State lives in `localStorage` under `kudos:v1`.
 
-## Photos
+## Recommendations and RSVPs
 
-The photo slots show the brand placeholder (PHOTO — 4:5). Drop real photos into `public/photos/` using the filenames in `docs/product/seed-data.json` (for example `ev-shakeout-regents.jpg`, plus `welcome.jpg` for the welcome screen) and they replace the placeholders automatically.
+- For London Marathon, use Marylebone. Save the shakeout and coffee, then choose **Next plan** to see more suggestions.
+- For HYROX London, use Shoreditch. Save the primer and join the recovery waitlist. Marylebone is closer to coffee.
+- On either weekend, open **Edit race times** or **Edit wave times**. A 16:30 finish conflicts with afternoon coffee. Existing RSVPs stay visible with a warning.
+- Open a saved event to cancel or leave its waitlist before it starts. Explore lets you rebook. Calendar files already downloaded are separate.
+- Shift+D opens the demo controls. The host dashboard shows each event's confirmed and waitlisted totals for the selected weekend.
+
+Welcome and event pages use the race dates and activity details directly, without photo placeholders.
 
 ## Deploying
 

@@ -2,6 +2,7 @@ import { ArrowRight, X } from '@phosphor-icons/react';
 import { Link } from 'react-router-dom';
 import { eventsForRace, raceNameFromId } from '../data';
 import { coffeeInviteKey, contextFor, shakeout, type Runner } from '../data/runners';
+import { bookingBlock } from '../agent/match';
 import { shortDate } from '../agent/time';
 import { useStore } from '../state/store';
 import { Avatar } from './Brand';
@@ -20,7 +21,7 @@ export function RunnerProfile({ runner, onClose }: { runner: Runner; onClose: ()
   const key = coffeeInviteKey(coffee?.id, runner.id);
   const reply = state.coffeeInvites[key];
   const canInvite = coffee && runner.openTo.toLowerCase().includes('coffee') &&
-    coffee.day + coffee.start > now.day + now.time && !state.attended.includes(coffee.id);
+    !bookingBlock(coffee, race, { ...state, now });
   const invite = (status: 'pending' | 'accepted' | 'declined') =>
     update(st => ({ ...st, coffeeInvites: { ...st.coffeeInvites, [key]: status } }));
 

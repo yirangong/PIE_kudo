@@ -2,13 +2,13 @@ import { useState } from 'react';
 import { Link, Navigate, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { ArrowLeft } from '@phosphor-icons/react';
 import { Avatar, EventTitle } from '../components/Brand';
-import { Photo } from '../components/Photo';
+import { shakeout } from '../data/runners';
 import { kickerFor } from '../components/Kicker';
 import { cancelLine } from '../components/ProposalSheet';
-import { check } from '../agent/match';
-import { eventById, hostById, raceById, sponsorById } from '../data';
+import { bookingBlock, check } from '../agent/match';
+import { eventById, hostById, sponsorById } from '../data';
 import type { EventItem } from '../data/types';
-import { useStore } from '../state/store';
+import { reserve, withdraw, useStore } from '../state/store';
 import s from './EventDetail.module.css';
 
 function icsFor(e: EventItem, hostName: string): string {
@@ -33,13 +33,16 @@ export function EventDetail() {
   const { id } = useParams();
   const { state: routeState } = useLocation();
   const navigate = useNavigate();
-  const { state, update } = useStore();
+  const { state, update, race, now } = useStore();
   const [saving, setSaving] = useState(false);
   const [justSaved, setJustSaved] = useState(false);
+  const [confirming, setConfirming] = useState(false);
+  const [notice, setNotice] = useState('');
   const e = eventById(id);
-  if (!e) return <Navigate to="/explore" replace />;
+  if (!e || e.raceId !== race.id) return <Navigate to="/explore" replace />;
 
-  const race = raceById(e.raceId);
+  const blocked = bookingBlock(e, race, { ...state, now });
+  const started = state.attended.includes(e.id) || e.day + e.start <= now.day + now.time;
   const host = hostById(e.hostId);
   const sponsor = sponsorById(e.sponsorId);
   const offer = sponsor?.offer.match(/(\d+%) off with code (\S+)/);
@@ -48,10 +51,18 @@ export function EventDetail() {
   const going = e.going + (status === 'confirmed' ? 1 : 0);
   const verdict = check(state.profile, e, race, []);
 
+  const cancel = () => {
+    update(st => withdraw(st, e));
+    setConfirming(false);
+    setJustSaved(false);
+    setNotice(status === 'confirmed' ? 'RSVP cancelled.' : 'You left the waitlist.');
+  };
+
   const save = () => {
+    setNotice('');
     setSaving(true);
     window.setTimeout(() => {
-      update((st) => ({ ...st, saved: { ...st.saved, [e.id]: full ? 'waitlist' : 'confirmed' }, reminderDismissed: false }));
+      update(st => reserve(st, e));
       setSaving(false);
       setJustSaved(true);
     }, 600);
@@ -81,7 +92,6 @@ export function EventDetail() {
           </button>
           <span className="kd-label muted">{race.name}</span>
         </header>
-        <Photo file={e.photo} alt={`${e.title} ${e.titleItalic}`} />
         <article className={`gutter ${s.body}`}>
           <p className="kd-label kd-event-kicker kd-num">{kickerFor(e, race)}</p>
           <h1 className="kd-event-title">
@@ -120,7 +130,7 @@ export function EventDetail() {
               {offer && ` ${offer[1]} off with code ${offer[2]}, if you want it.`}
             </p>
           )}
-          {!status && !verdict.ok && (
+          {!status && !blocked && !verdict.ok && (
             <p className={`body-s ${s.warn}`}>
               <span className="kd-label muted">Kudos wouldn't suggest this one</span>
               {verdict.reason}
@@ -130,29 +140,43 @@ export function EventDetail() {
         </article>
       </div>
       <div className="bar">
-        {status ? (
+        {confirming ? (
           <div className={s.doneWrap}>
-            {status === 'confirmed' && routeState?.fromPriya && (
+            <p className="title">{status === 'confirmed' ? 'Cancel your RSVP?' : 'Leave the waitlist?'}</p>
+            <p className="body-s">This removes the plan from Weekend.{state.meetup !== 'none' && e.id === shakeout && ' Your meetup with Priya will also be removed.'}</p>
+            <button className="kd-btn kd-btn-block" onClick={cancel}>{status === 'confirmed' ? 'Yes, cancel RSVP' : 'Yes, leave waitlist'}</button>
+            <button className="kd-btn kd-btn-text" onClick={() => setConfirming(false)}>Keep my place</button>
+          </div>
+        ) : status ? (
+          <div className={s.doneWrap}>
+            {!started && status === 'confirmed' && routeState?.fromPriya && (
               <Link className="kd-btn kd-btn-block" to={'/runners?event=' + e.id}>Meet Priya before the run</Link>
             )}
             {justSaved ? <div className="finish-line" /> : null}
             <div className={`bar-row ${justSaved ? 'after-finish' : ''}`}>
               <span className={`kd-tag ${status === 'confirmed' ? 'kd-tag-go' : 'kd-tag-wait'}`} role="status">
-                {status === 'confirmed' ? 'Confirmed' : 'Waitlist'}
+                {state.attended.includes(e.id) ? 'Attended' : status === 'confirmed' ? 'Confirmed' : 'Waitlist'}
               </span>
-              {status === 'confirmed' && (
+              {!started && status === 'confirmed' && (
                 <button className="kd-btn kd-btn-text" onClick={addToCalendar}>
                   Add to calendar
                 </button>
               )}
             </div>
+            {!started && blocked && <p className="body-s" role="status">{blocked}</p>}
+            {!started && <button className="kd-btn kd-btn-outline kd-btn-block" onClick={() => setConfirming(true)}>
+              {status === 'confirmed' ? 'Cancel RSVP' : 'Leave waitlist'}
+            </button>}
           </div>
+        ) : blocked ? (
+          <div className="bar-row"><span role="status" className="body-s">{blocked}</span><Link to="/explore" className="kd-btn kd-btn-text">Explore</Link></div>
         ) : (
           <>
+            {notice && <p role="status" className="body">{notice}</p>}
             <button className="kd-btn kd-btn-lane kd-btn-block" onClick={save} disabled={saving} aria-busy={saving}>
               {saving ? 'Saving…' : full ? 'Join the waitlist' : 'Save my spot'}
             </button>
-            <p className={`body-s muted ${s.fine}`}>{cancelLine(e.price, e.day)}</p>
+            <p className={`body-s muted ${s.fine}`}>{cancelLine(e.price, full)}</p>
           </>
         )}
       </div>

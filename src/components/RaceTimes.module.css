@@ -1,0 +1,21 @@
+:global(.sheet).sheet {
+  border-radius: var(--radius-none);
+}
+.form {
+  display: grid;
+  gap: var(--space-4);
+}
+.form label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+.form input {
+  font: inherit;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-none);
+  padding: var(--space-2);
+}

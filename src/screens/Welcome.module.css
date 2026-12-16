@@ -7,6 +7,13 @@
   gap: var(--space-4);
   padding-block: var(--space-8) var(--space-12);
 }
+.race {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding-block: var(--space-4);
+  border-bottom: 1px solid var(--rule-soft);
+}
 .copy h1 {
   overflow-wrap: anywhere;
 }

@@ -1,14 +1,12 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Avatar } from '../components/Brand';
-import { EventTitle } from '../components/Brand';
+import { Avatar, EventTitle } from '../components/Brand';
 import { hostById, seed } from '../data';
 import { runners } from '../data/runners';
 import { shortDate } from '../agent/time';
 import { useStore } from '../state/store';
 import s from './Host.module.css';
 
-const HOST_ID = 'northside';
 
 // Feedback quotes for the demo dashboard (made up, like all seed data).
 const FEEDBACK = [
@@ -16,18 +14,18 @@ const FEEDBACK = [
   { who: 'Jonas, Copenhagen', text: 'Maya waited at the turn, like she said she would.' },
 ];
 
-/** Stretch: Northside Run Studio's desktop view. Lane blue only on PUBLISH EVENT. */
+/** Stretch: Selected weekend's host view. Lane blue only on PUBLISH EVENT. */
 export function Host() {
-  const { state } = useStore();
-  const host = hostById(HOST_ID)!;
-  const events = seed.events.filter((e) => e.hostId === HOST_ID);
+  const { state, race } = useStore();
+  const events = seed.events.filter(e => e.raceId === race.id);
   const [selected, setSelected] = useState(events[0].id);
   const [note, setNote] = useState(false);
   const ev = events.find((e) => e.id === selected)!;
 
+  const host = hostById(ev.hostId)!;
   const sofiaIn = state.saved[ev.id] === 'confirmed';
   const named = [
-    ...runners.filter(p => p.events.includes(ev.id)).map(p => ({name:p.name, city:seed.people.find(named => named.id === p.id)?.homeCity ?? ''})),
+    ...runners.filter(p => p.events.includes(ev.id)).map(p => ({name:p.name, city:p.homeCity})),
     ...(sofiaIn ? [{ name: seed.user.name, city: seed.user.homeCity }] : []),
   ];
   const confirmed = ev.going + (sofiaIn ? 1 : 0);
@@ -55,13 +53,13 @@ export function Host() {
         </p>
       )}
 
-      <p className="kd-label">Race weekend — London Marathon</p>
+      <p className="kd-label">Race weekend — {race.name}</p>
       <h1 className={`display ${s.title}`}>
         Your race <em>weekend</em>
       </h1>
 
       <section className={s.section}>
-        <p className="kd-label">Events</p>
+        <p className="kd-label">All hosts · Select an event</p>
         <table className={s.table}>
           <thead>
             <tr>
@@ -115,6 +113,10 @@ export function Host() {
                 <span className="kd-tag kd-tag-go">Confirmed</span>
               </li>
             ))}
+            {state.saved[ev.id] === 'waitlist' && <li>
+              <Avatar name={seed.user.name} /><span className="body">{seed.user.name}</span>
+              <span className="body-s muted">{seed.user.homeCity}</span><span className="kd-tag">Waitlist</span>
+            </li>}
             {others > 0 && (
               <li>
                 <span className="body-s muted">and {others} more confirmed</span>
@@ -128,7 +130,7 @@ export function Host() {
             {host.welcomeScore.toFixed(1)}
             <span>out of 5</span>
           </p>
-          {FEEDBACK.map((f) => (
+          {host.id === 'northside' && FEEDBACK.map((f) => (
             <p key={f.who} className="kd-prompt">
               <b>{f.who}</b>
               {f.text}

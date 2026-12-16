@@ -13,21 +13,24 @@ export function DemoMenu() {
 
   const upcoming = Object.keys(state.saved)
     .map((id) => eventById(id))
-    .filter((e) => e && e.raceId === race.id && state.saved[e.id] === 'confirmed')
+    .filter((e) => e && !state.attended.includes(e.id) && e.raceId === race.id && state.saved[e.id] === 'confirmed')
     .sort((a, b) => (a!.day + a!.start).localeCompare(b!.day + b!.start));
   const first = upcoming[0];
-  const shakeout = upcoming.find(e => e?.format === 'shakeout')?.id;
+  const shakeout = first?.format === 'shakeout';
 
   const skip = () => {
-    const day = first ? addDays(first.day, -1) : addDays(race.raceDay, -3);
-    update((s) => ({ ...s, now: { day, time: '19:00' }, reminderDismissed: false }));
+    const day = first ? addDays(first.day, -1) : addDays(race.raceDay, -1);
+    update(s => s.now && s.now.day + s.now.time >= day + '19:00'
+      ? s : { ...s, now: { day, time: '19:00' }, reminderDismissed: false });
     close();
     navigate('/weekend');
   };
   const attend = () => {
-    const id = shakeout ?? first?.id;
-    if (!id) return;
-    update((s) => ({ ...s, attended: s.attended.includes(id) ? s.attended : [...s.attended, id] }));
+    if (!first) return;
+    update(s => ({
+      ...s, attended: [...s.attended, first.id],
+      now: s.now && s.now.day + s.now.time > first.day + first.end ? s.now : { day: first.day, time: first.end },
+    }));
     close();
     navigate('/people');
   };

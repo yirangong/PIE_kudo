@@ -87,8 +87,11 @@
     grid-template-columns: minmax(0, 1fr);
     gap: 0;
   }
-  .table thead {
-    display: none;
+  .section:has(.table) {
+    overflow-x: auto;
+  }
+  .table {
+    min-width: calc(var(--space-16) * 10);
   }
 }
 .rsvps {

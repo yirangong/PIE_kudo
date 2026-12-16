@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom';
 import { EventTitle, Wordmark } from '../components/Brand';
 import { RunnersLink } from '../components/RunnersLink';
 import { TabBar } from '../components/TabBar';
+import { bookingBlock } from '../agent/match';
 import { kickerFor } from '../components/Kicker';
 import { TAGS, eventsForRace } from '../data';
 import { useStore } from '../state/store';
@@ -21,7 +22,7 @@ const activityIcons: Record<string, Icon> = {
 const FILTERS = [...TAGS, { id: 'workout', label: 'Workout' }];
 
 export function Explore() {
-  const { state, race } = useStore();
+  const { state, race, now } = useStore();
   const [on, setOn] = useState<string[]>([]);
   const all = eventsForRace(race.id);
   const shown = on.length ? all.filter((e) => e.tags.some((t) => on.includes(t))) : all;
@@ -60,6 +61,7 @@ export function Explore() {
               {shown.map((e, n) => {
                 const ActivityIcon = activityIcons[e.format] ?? CalendarBlank;
                 const st = state.saved[e.id];
+                const block = bookingBlock(e, race, { ...state, now });
                 const full = e.going >= e.capacity;
                 return (
                   <li key={e.id}>
@@ -75,7 +77,9 @@ export function Explore() {
                         <span className="kd-label kd-label-muted kd-num">{kickerFor(e, race)}</span>
                       </span>
                       <span className="lane-row-end">
-                        {st ? (
+                        {block ? (
+                          <span className="kd-label muted">{state.attended.includes(e.id) ? 'Attended' : e.day + e.start <= now.day + now.time ? 'Started' : full && !e.waitlist ? 'Full' : 'Time clash'}</span>
+                        ) : st ? (
                           <span className={`kd-tag ${st === 'confirmed' ? 'kd-tag-go' : 'kd-tag-wait'}`}>
                             {st === 'confirmed' ? 'Confirmed' : 'Waitlist'}
                           </span>
