@@ -1,6 +1,6 @@
 import { AthleteBoard } from '../components/AthleteBoard';
-import { Link, useSearchParams } from 'react-router-dom';
-import { Clock, MapPin } from '@phosphor-icons/react';
+import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
+import { Clock, MapPin, ArrowLeft } from '@phosphor-icons/react';
 import { Avatar, Wordmark } from '../components/Brand';
 import { runners, shakeout } from '../data/runners';
 import { eventById, seed } from '../data';
@@ -84,6 +84,8 @@ function Meetup({ asPriya }: { asPriya: boolean }) {
 
 export function Runners() {
   const { state, race } = useStore();
+  const navigate = useNavigate();
+  const { state: origin } = useLocation();
   const [params, setParams] = useSearchParams();
   const plan = eventById(params.get('event') ?? '');
   const event = plan?.raceId === race.id ? plan.id : '';
@@ -91,11 +93,20 @@ export function Runners() {
   return (
     <>
       <div className={`screen gutter ${s.screen}`}>
-        <header className={s.header}><Wordmark /></header>
+        <header className={s.header}>
+          {origin?.fromEvent ? (
+            <button className="kd-btn kd-btn-text" onClick={() => navigate(-1)}><ArrowLeft /> Back to event</button>
+          ) : (
+            <Link className="kd-btn kd-btn-text" replace to={event ? '/event/' + event : '/explore'}>
+              <ArrowLeft /> {event ? 'Back to event' : 'Back to events'}
+            </Link>
+          )}
+          <Wordmark />
+        </header>
         <p className="kd-label muted">{race.name} · Simulated weekend</p>
         <h1 className={`headline ${s.heading}`}>{asPriya ? 'Priya’s weekend' : <>Meet the <em>athletes</em></>}</h1>
         {event === shakeout && <Meetup asPriya={asPriya} />}
-        <AthleteBoard event={event} onEventChange={id => setParams(id ? { event: id } : {})} />
+        <AthleteBoard event={event} onEventChange={id => setParams(id ? { event: id } : {}, { replace: true, state: origin })} />
       </div>
       <TabBar />
     </>

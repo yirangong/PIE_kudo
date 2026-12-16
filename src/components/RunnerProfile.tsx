@@ -1,3 +1,4 @@
+import { sharedWeekends } from '../data/connections';
 import { ArrowRight, X } from '@phosphor-icons/react';
 import { Link } from 'react-router-dom';
 import { eventsForRace, raceNameFromId } from '../data';
@@ -11,6 +12,7 @@ import s from './RunnerProfile.module.css';
 
 export function RunnerProfile({ runner, onClose }: { runner: Runner; onClose: () => void }) {
   const { state, race, now, update } = useStore();
+  const history = sharedWeekends(state.attended, runner.id);
   const isPriya = runner.id === 'priya';
   const met = isPriya && state.attended.includes(shakeout);
   const showMeetup = isPriya && !met && state.saved[shakeout] === 'confirmed';
@@ -37,6 +39,12 @@ export function RunnerProfile({ runner, onClose }: { runner: Runner; onClose: ()
           <p className="body-s muted">{[runner.homeCity === race.city ? 'Based in London' : 'Visiting from ' + runner.homeCity, runner.solo && 'Arriving solo'].filter(Boolean).join(' · ')}</p>
         </div>
       </div>
+      {history.length > 0 && <section className={s.history}>
+        <h3 className="kd-label">Your shared weekends</h3>
+        {history.map(w => <p className="body-s" key={w.date+w.event}>
+          <strong>{w.city}</strong> · {w.date}<br />{w.event}
+        </p>)}
+      </section>}
       <div className={s.facts}>
         <p className="body">{runner.sports.join(' + ')} · {runner.history}</p>
         {runner.sports.includes('Running') && <p className="body-s">Easy pace · {runner.pace} /km{runner.pace === state.profile.easyPace && ' · Matches yours'}</p>}

@@ -2,7 +2,10 @@
   padding-bottom: var(--space-8);
 }
 .header {
-  padding-block: var(--space-4) var(--space-8);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-block: var(--space-2) var(--space-4);
 }
 .heading {
   margin-top: var(--space-2);
