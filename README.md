@@ -10,6 +10,7 @@ This is the prototype for COMS 4460 (PIE), by Yiran Gong.
 |---|---|
 | [Product brief](docs/product/brief.md) and [prototype spec](docs/product/prototype-spec.md) | Sofia’s story and the original class scope |
 | [MVP and validation guide](KUDOS-MVP-VALIDATION.md) | Current features, demo scenarios, roadmap, proposed experiments and metrics |
+| [Earlier MVP assessment](MVP-ASSESSMENT.md) | Review of revision `4c6b652`, proposed pilot and business assumptions |
 | [Demo video brief](docs/production/demo-videos.md) | Four shot lists, captions, timing, export and review instructions |
 | [Brand system](docs/brand/README.md) | Tokens, components, typography and voice |
 | [Demo data](docs/product/seed-data.json) | Canonical fixtures. Keep `src/data/seed.json` in sync |
