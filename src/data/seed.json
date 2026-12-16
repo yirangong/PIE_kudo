@@ -79,7 +79,7 @@
       "meetingPoint": "Hanover Coffee", "distanceKm": 0, "paceMin": null, "paceMax": null, "noDrop": true,
       "capacity": 30, "going": 14, "goingSolo": 11, "waitlist": false, "price": 0,
       "walkMinutes": { "marylebone": 8, "kings-cross": 20, "shoreditch": 35, "south-bank": 30 },
-      "prompts": [ { "q": "Bring", "a": "Your medal, your stories, your sore legs." } ],
+      "prompts": [ { "q": "Bring", "a": "A story from the course or the sidelines. London’s HYROX crew joins us too." } ],
       "photo": "ev-coffee-after.jpg"
     },
     {
@@ -89,7 +89,7 @@
       "meetingPoint": "Northside Run Studio", "distanceKm": 0, "paceMin": null, "paceMax": null, "noDrop": true,
       "capacity": 16, "going": 16, "goingSolo": 7, "waitlist": true, "price": 12,
       "walkMinutes": { "marylebone": 12, "kings-cross": 25, "shoreditch": 40, "south-bank": 35 },
-      "prompts": [ { "q": "The vibe", "a": "Slow mobility, no one is judging your stairs technique." } ],
+      "prompts": [ { "q": "The vibe", "a": "Slow mobility for marathoners and HYROX athletes. Everyone moves at their own pace." } ],
       "photo": "ev-recovery.jpg"
     },
     {
@@ -101,11 +101,34 @@
       "walkMinutes": { "marylebone": 30, "kings-cross": 25, "shoreditch": 10, "south-bank": 30 },
       "prompts": [ { "q": "The load", "a": "Light. You're priming, not training." } ],
       "photo": "ev-hyrox-warmup.jpg"
+    },
+    {
+      "id": "ev-hyrox-coffee", "raceId": "hyrox-london-2027", "hostId": "hanover-coffee",
+      "title": "Coffee", "titleItalic": "after your wave", "format": "meetup", "tags": ["coffee-after"],
+      "day": "2027-05-08", "start": "14:00", "end": "15:30",
+      "meetingPoint": "Hanover Coffee", "distanceKm": 0, "paceMin": null, "paceMax": null, "noDrop": true,
+      "capacity": 20, "going": 9, "goingSolo": 5, "waitlist": false, "price": 0,
+      "walkMinutes": { "marylebone": 8, "kings-cross": 20, "shoreditch": 35, "south-bank": 30 },
+      "prompts": [ { "q": "Who comes", "a": "HYROX racers and local runners. No race entry needed." }, { "q": "Find us", "a": "Sam keeps the long table by the window for us." } ],
+      "photo": "ev-coffee-after.jpg"
+    },
+    {
+      "id": "ev-hyrox-recovery", "raceId": "hyrox-london-2027", "hostId": "ironworks",
+      "title": "Recovery", "titleItalic": "with London locals", "format": "recovery", "tags": ["recovery"],
+      "day": "2027-05-09", "start": "10:00", "end": "10:45",
+      "meetingPoint": "Ironworks Functional Gym", "distanceKm": 0, "paceMin": null, "paceMax": null, "noDrop": true,
+      "capacity": 14, "going": 7, "goingSolo": 4, "waitlist": false, "price": 0,
+      "walkMinutes": { "marylebone": 30, "kings-cross": 25, "shoreditch": 10, "south-bank": 30 },
+      "prompts": [ { "q": "Who comes", "a": "Local runners and visiting HYROX athletes share the mats." }, { "q": "The pace", "a": "Gentle mobility. Take breaks whenever you like." } ],
+      "photo": "ev-recovery.jpg"
     }
   ],
   "people": [
-    { "id": "priya", "name": "Priya", "homeCity": "Manchester", "eventIds": ["ev-shakeout-regents"], "upcomingRaces": ["berlin-marathon-2027"] },
-    { "id": "jonas", "name": "Jonas", "homeCity": "Copenhagen", "eventIds": ["ev-shakeout-regents"], "upcomingRaces": [] },
-    { "id": "ade", "name": "Ade", "homeCity": "London", "eventIds": ["ev-shakeout-regents", "ev-coffee-after"], "upcomingRaces": [] }
+    {"id": "priya", "name": "Priya", "homeCity": "Manchester", "sports": ["Running"], "upcomingRaces": ["london-marathon-2027", "berlin-marathon-2027"], "eventIds": ["ev-shakeout-regents"], "history": "2 marathons", "openTo": "Shakeouts and coffee", "bio": "Look for the green cap. I like a chat on the easy miles.", "solo": true},
+    {"id": "james", "name": "James Chen", "homeCity": "London", "sports": ["HYROX"], "upcomingRaces": ["hyrox-birmingham-2027"], "eventIds": ["ev-recovery", "ev-hyrox-recovery"], "history": "3 HYROX finishes", "openTo": "Coffee and recovery", "bio": "I train at Ironworks. I’m cheering from the sidelines this weekend and know a good café nearby.", "solo": true},
+    {"id": "amara", "name": "Amara Okafor", "homeCity": "London", "sports": ["Running", "HYROX"], "upcomingRaces": ["london-marathon-2027", "hyrox-london-2027"], "eventIds": ["ev-coffee-after", "ev-hyrox-warmup", "ev-hyrox-coffee"], "history": "1 marathon and 2 HYROX doubles", "openTo": "Coffee and training", "bio": "I run along the canal on Sundays. My doubles partner joins for the last few kilometres.", "solo": false},
+    {"id": "mia", "name": "Mia", "homeCity": "Bristol", "sports": ["HYROX"], "upcomingRaces": ["hyrox-london-2027"], "eventIds": ["ev-hyrox-warmup", "ev-hyrox-coffee"], "history": "1 HYROX doubles", "openTo": "Warm-ups and coffee", "bio": "First time racing singles. I’d love to walk over from the gym with someone.", "solo": true},
+    {"id": "ade", "name": "Ade", "homeCity": "London", "sports": ["Running"], "upcomingRaces": [], "eventIds": ["ev-shakeout-regents", "ev-coffee-after", "ev-hyrox-coffee", "ev-hyrox-recovery"], "history": "4 half marathons", "openTo": "Coffee and local routes", "bio": "I’m a regular at Northside. Ask me about the quiet paths in Regent’s Park.", "solo": true},
+    {"id": "jonas", "name": "Jonas", "homeCity": "Copenhagen", "sports": ["Running", "HYROX"], "upcomingRaces": ["london-marathon-2027"], "eventIds": ["ev-shakeout-regents", "ev-recovery"], "history": "1 HYROX finish", "openTo": "Easy runs and recovery", "bio": "London is my first marathon. I’m keeping Friday short.", "solo": false}
   ]
 }

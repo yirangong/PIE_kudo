@@ -69,6 +69,11 @@ export interface EventItem {
 }
 
 export interface Person {
+  sports: string[];
+  solo: boolean;
+  history: string;
+  openTo: string;
+  bio: string;
   id: string;
   name: string;
   homeCity: string;
