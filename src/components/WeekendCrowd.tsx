@@ -9,7 +9,7 @@ import { Avatar } from './Brand';
 import { RunnerProfile } from './RunnerProfile';
 import s from './WeekendCrowd.module.css';
 
-const positions = [[6, 13], [31, 20], [48, 9], [91, 9], [47, 40], [93, 47], [21, 75], [41, 91], [7, 89], [90, 91]];
+const positions = [[7, 12], [28, 10], [46, 10], [92, 9], [48, 40], [93, 47], [26, 88], [43, 78], [8, 88], [92, 91]];
 
 
 export function WeekendCrowd() {
@@ -29,17 +29,17 @@ export function WeekendCrowd() {
     <>
       <section className={s.corral} aria-label="London athletes">
         <h2 className="title">In London <em>this weekend</em></h2>
-        <div className={s.field}>
+        <div className={s.field} key={race.id}>
           <svg className={s.track} viewBox="0 0 360 230" preserveAspectRatio="none" aria-hidden="true">
             <g fill="none" stroke="currentColor" transform="rotate(-25 180 115)">
               {[0, 1, 2, 3, 4, 5].map(i => <path key={i} d={`M -50 ${27 + i * 15} H 238 a ${82 - i * 10} ${82 - i * 10} 0 0 1 0 ${164 - i * 20} H -50`} />)}
             </g>
           </svg>
           <div className={s.background} aria-hidden="true">
-            {positions.map(([x, y], i) => <span key={i} style={{ left: x + '%', top: y + '%' }}><Avatar name={runners[i + 3].name} /></span>)}
+            {positions.map(([x, y], i) => <span key={i} style={{ left: (isRun ? x : 100-x) + '%', top: y + '%' }}><Avatar name={runners[i + 3].name} /></span>)}
           </div>
           {featured.map((r, i) => (
-            <button key={r.id} className={s.runner} data-slot={i} onClick={() => setSelected(r)}
+            <button key={r.id} className={s.runner} data-slot={i} data-mirror={!isRun} onClick={() => setSelected(r)}
               aria-label={'View ' + r.name + '’s profile'} aria-haspopup="dialog">
               <span className={s.portraits}>
                 {r.id === 'priya' && paired && <Avatar name={seed.user.name} large />}

@@ -1,3 +1,4 @@
+import { Attendees, WeekendBib } from './WeekendKit';
 import { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Clock, MapPin, UsersThree, X } from '@phosphor-icons/react';
@@ -183,6 +184,7 @@ export function ProposalSheet({ onClose }: { onClose: () => void }) {
           </div>
         ) : status ? (
           <div className={s.done}>
+            {status === 'confirmed' && <div className="bar-row"><Attendees id={e.id} /><WeekendBib /></div>}
             {justSaved ? <div className="finish-line" /> : <div className={s.rule} />}
             <div className={`${s.doneRow} ${justSaved ? 'after-finish' : ''}`}>
               <span className={`kd-tag ${status === 'confirmed' ? 'kd-tag-go' : 'kd-tag-wait'}`} role="status">

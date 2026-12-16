@@ -1,3 +1,4 @@
+import { createPortal } from 'react-dom';
 import { useEffect, useRef, type ReactNode } from 'react';
 
 /**
@@ -29,6 +30,8 @@ export function Sheet({
     focusables()[0]?.focus();
 
     const onKey = (e: KeyboardEvent) => {
+      const dialogs = document.querySelectorAll('.sheet-layer > [role=dialog]');
+      if (el !== dialogs[dialogs.length - 1]) return;
       if (e.key === 'Escape') {
         e.preventDefault();
         onClose();
@@ -55,12 +58,14 @@ export function Sheet({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  return (
-    <div className="sheet-layer">
+  // A bib can open from inside a proposal. Keep both layers relative to the phone.
+  return createPortal(
+    <div className="sheet-layer" onClick={event => event.stopPropagation()}>
       <button className="scrim" aria-label="Close" tabIndex={-1} onClick={onClose} />
       <div ref={ref} className={`sheet ${className}`} role="dialog" aria-modal="true" aria-label={label}>
         {children}
       </div>
-    </div>
+    </div>,
+    document.querySelector('.phone') ?? document.body,
   );
 }

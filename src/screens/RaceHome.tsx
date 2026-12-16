@@ -1,3 +1,4 @@
+import { ClockDigits, WeekendBib } from '../components/WeekendKit';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Clock, MapPin, X } from '@phosphor-icons/react';
@@ -53,9 +54,8 @@ export function RaceHome() {
       <div className="screen">
         <header className={`gutter ${s.head}`}>
           <Wordmark />
-          <span className="kd-label kd-num muted">
-            {weekday(now.day)} {now.time}
-          </span>
+          <span className="kd-label kd-num muted">{weekday(now.day)} {now.time}</span>
+          <WeekendBib />
         </header>
 
         {remind && host && !state.reminderDismissed && (
@@ -86,11 +86,11 @@ export function RaceHome() {
           <WeekendCrowd />
           <div className={s.count}>
             <p className="kd-stat">
-              {days}
+              <ClockDigits value={days} />
               <span>{days === 1 ? 'day' : 'days'}</span>
             </p>
             <p className="kd-stat">
-              {String(hours).padStart(2, '0')}
+              <ClockDigits value={hours} />
               <span>{hours === 1 ? 'hour' : 'hours'}</span>
             </p>
             <button className={`body-s ${s.countNote}`} onClick={() => setEditing(true)} aria-haspopup="dialog">

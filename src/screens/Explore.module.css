@@ -31,3 +31,15 @@
   justify-items: start;
   gap: var(--space-1);
 }
+.day {
+  display: inline-block;
+  font-size: 1rem;
+  letter-spacing: -.04em;
+  margin-top: var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--pill);
+  color: var(--espresso);
+  background: var(--butter);
+}
+.list :global(.lane-row) { align-items: start; grid-template-columns: auto minmax(0,1fr) auto; }
+.list :global(.lane-row-end) { max-width: 26cqw; text-align: right; }

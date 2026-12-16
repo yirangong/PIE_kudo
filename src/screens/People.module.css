@@ -1,4 +1,7 @@
 .head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
   padding-block: var(--space-4) var(--space-8);
 }
 .title {
@@ -7,12 +10,12 @@
 .list {
   margin-top: var(--space-8);
 }
-.person {
-  display: grid !important;
+.list li.person {
+  display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
   gap: var(--space-3);
-  padding: var(--space-4) 0 !important;
+  padding: var(--space-4) 0;
 }
 .personText {
   display: flex;
@@ -33,5 +36,10 @@
   gap: var(--space-1);
 }
 .board {
+  padding-top: var(--space-4);
   margin-top: var(--space-8);
+}
+@container (max-width: 355px) {
+  .list li.person { grid-template-columns: auto 1fr; }
+  .person button { grid-column: 2; justify-self: start; }
 }

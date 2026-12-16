@@ -61,3 +61,6 @@ button.rowButton { cursor: pointer; }
   text-wrap: balance;
   min-height: var(--space-8);
 }
+.filters select { border-radius: var(--pill); padding-inline: var(--space-4); }
+.tags button:global(.kd-tag) { padding-inline: var(--space-1); font-size: .84rem; }
+.rowButton:hover { background: var(--lane-soft); }

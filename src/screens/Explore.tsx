@@ -1,3 +1,4 @@
+import { shortDate } from '../agent/time';
 import { Barbell, CalendarBlank, Coffee, ForkKnife, PersonSimpleTaiChi, SneakerMove, type Icon } from '@phosphor-icons/react';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
@@ -24,7 +25,7 @@ const FILTERS = [...TAGS, { id: 'workout', label: 'Workout' }];
 export function Explore() {
   const { state, race, now } = useStore();
   const [on, setOn] = useState<string[]>([]);
-  const all = eventsForRace(race.id);
+  const all = [...eventsForRace(race.id)].sort((a,b) => (a.day+a.start).localeCompare(b.day+b.start));
   const shown = on.length ? all.filter((e) => e.tags.some((t) => on.includes(t))) : all;
 
   return (
@@ -65,6 +66,7 @@ export function Explore() {
                 const full = e.going >= e.capacity;
                 return (
                   <li key={e.id}>
+                    {shown[n-1]?.day !== e.day && <h2 className={s.day}>{shortDate(e.day)}</h2>}
                     <Link className="lane-row" to={`/event/${e.id}`}>
                       <span className={s.activity}>
                         <ActivityIcon className="ui-icon" weight="light" aria-hidden="true" />

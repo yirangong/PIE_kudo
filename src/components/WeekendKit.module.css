@@ -1,0 +1,22 @@
+.clock { display: block; width: min(16cqw, var(--space-16)); }
+.trigger {
+  padding: var(--space-3) var(--space-4);
+  background: var(--butter);
+  color: var(--espresso);
+  border-radius: var(--pill);
+  font-size: .95rem;
+  letter-spacing: -.04em;
+  font-weight: 700;
+  border: none;
+  cursor: pointer;
+}
+.trigger:hover { background: var(--sky); }
+.bib { display: block; width: 100%; margin-block: var(--space-4); color: var(--espresso); }
+.joined { display: flex; }
+.joined :global(.avatar) { background: var(--espresso); color: var(--white); }
+@media (prefers-reduced-motion: no-preference) {
+  .joined { animation: gather 480ms var(--ease-out) backwards; }
+  .bib { animation: print 420ms var(--ease-out); }
+}
+@keyframes gather { from { translate: var(--space-6) 0; opacity: 0; } }
+@keyframes print { from { transform: rotate(-5deg) scale(.9); opacity: 0; } }

@@ -1,3 +1,4 @@
+import { Attendees, WeekendBib } from '../components/WeekendKit';
 import { useState } from 'react';
 import { Link, Navigate, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { ArrowLeft } from '@phosphor-icons/react';
@@ -110,7 +111,7 @@ export function EventDetail() {
             Meet at {e.meetingPoint}, {e.walkMinutes[state.profile.areaId] ?? '—'} minutes from your hotel.
             {e.distanceKm > 0 && e.noDrop ? ' No-drop.' : ''} {e.goingSolo + Number(status === 'confirmed')} arriving solo.
           </p>
-          <Link className="kd-btn" to={'/runners?event='+e.id}>Meet the athletes</Link>
+          <Link className="kd-btn kd-btn-outline" to={'/runners?event='+e.id}><Attendees id={e.id} />Meet the athletes</Link>
           {e.prompts.slice(0, 3).map((p) => (
             <p key={p.q} className="kd-prompt">
               <b>{p.q}</b>
@@ -152,7 +153,8 @@ export function EventDetail() {
             {!started && status === 'confirmed' && routeState?.fromPriya && (
               <Link className="kd-btn kd-btn-block" to={'/runners?event=' + e.id}>Meet Priya before the run</Link>
             )}
-            {justSaved ? <div className="finish-line" /> : null}
+            {justSaved && <div className="finish-line" />}
+            {justSaved && status === 'confirmed' && <WeekendBib />}
             <div className={`bar-row ${justSaved ? 'after-finish' : ''}`}>
               <span className={`kd-tag ${status === 'confirmed' ? 'kd-tag-go' : 'kd-tag-wait'}`} role="status">
                 {state.attended.includes(e.id) ? 'Attended' : status === 'confirmed' ? 'Confirmed' : 'Waitlist'}

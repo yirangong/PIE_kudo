@@ -1,3 +1,4 @@
+import { WeekendBib } from '../components/WeekendKit';
 import { useEffect, useRef, useState } from 'react';
 import { AthleteBoard } from '../components/AthleteBoard';
 import { useSearchParams } from 'react-router-dom';
@@ -34,6 +35,7 @@ export function People() {
       <div className="screen">
         <header className={`gutter ${s.head}`}>
           <Wordmark />
+          <WeekendBib />
         </header>
         <div className="gutter">
           {!first ? (
