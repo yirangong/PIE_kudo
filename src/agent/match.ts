@@ -82,9 +82,25 @@ function socialFits(e: EventItem, social: Social): boolean {
   return e.capacity > 16;
 }
 
+export interface Availability {
+  now: { day: string; time: string };
+  saved: Record<string, 'confirmed' | 'waitlist'>;
+  attended: string[];
+}
+
+export function bookingBlock(e: EventItem, race: Race, availability: Availability): string | null {
+  const { now, attended } = availability;
+  if (e.raceId !== race.id) return 'This plan belongs to another weekend.';
+  if (attended.includes(e.id)) return 'Attended';
+  if (e.day + e.start <= now.day + now.time) return 'This plan has already started.';
+  if (clashes(e, race)) return 'This overlaps your race or wave.';
+  if (e.going >= e.capacity && !e.waitlist) return 'Full, with no waitlist.';
+  return null;
+}
+
 function clashes(e: EventItem, race: Race): boolean {
   return race.commitments.some(
-    (c) => c.day === e.day && mins(e.start) < mins(c.end) && mins(c.start) < mins(e.end),
+    (c) => !c.flexible && c.day === e.day && mins(e.start) < mins(c.end) && mins(c.start) < mins(e.end),
   );
 }
 
@@ -118,6 +134,7 @@ export function check(
   const timing = classify(event, race);
   if (!timing) return { ok: false, reason: 'Outside your race weekend.' };
 
+  if (clashes(event, race)) return { ok: false, reason: 'This overlaps your race or wave.' };
   const daysBefore = dayNum(race.raceDay) - dayNum(event.day);
   if (timing === 'race-day' && isWorkout(event))
     return { ok: false, reason: 'Kudos never suggests a workout on race morning.' };
@@ -137,7 +154,7 @@ export function check(
   if (walk === undefined || walk > maxWalk)
     return {
       ok: false,
-      reason: `${walk ?? 'Too many'} minutes from where you're staying. Kudos keeps it under ${maxWalk}.`,
+      reason: `${walk ?? 'Too many'} minutes from where you're staying. Kudos looks within ${maxWalk} minutes.`,
     };
 
   let score = 0;
@@ -154,7 +171,7 @@ export function check(
     score += 1;
     reasons.push(profile.social === 'happy-to-chat' ? 'in a bigger, chatty group' : 'in a small group');
   }
-  if (clashes(event, race)) score -= 3;
+
 
   if (boosts.includes('later') && mins(event.start) > mins(LATER_FROM)) score += 2;
   if (boosts.includes('no-pace') && !event.paceMin) score += 2;
@@ -175,9 +192,11 @@ export function match(
   events: EventItem[],
   race: Race,
   declined: string[] = [],
+  availability?: Availability,
 ): Proposal[] {
   const out: Proposal[] = [];
   for (const event of events) {
+    if (availability && (availability.saved[event.id] || bookingBlock(event, race, availability))) continue;
     const v = check(profile, event, race, declined);
     if (v.ok) out.push({ event, timing: v.timing, score: v.score, reasons: v.reasons, why: whyItFits(v.reasons) });
   }

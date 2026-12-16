@@ -1,7 +1,8 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
+import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from 'react';
 import { seed, raceById, eventsForRace } from '../data';
-import type { Race } from '../data/types';
-import { match, type Boost, type Profile, type Proposal, type Social } from '../agent/match';
+import { shakeout } from '../data/runners';
+import type { Race, EventItem } from '../data/types';
+import { bookingBlock, match, type Boost, type Profile, type Proposal, type Social } from '../agent/match';
 import { addDays } from '../agent/time';
 
 const KEY = 'kudos:v1';
@@ -10,6 +11,7 @@ export type SaveStatus = 'confirmed' | 'waitlist';
 export type ThemePref = 'system' | 'light' | 'dark';
 
 export interface DemoState {
+  raceTimes: Record<string, { start: string; end: string }>;
   coffeeInvites: Record<string, 'pending' | 'accepted' | 'declined'>;
   meetup: 'none' | 'pending' | 'accepted' | 'declined';
   v: 1;
@@ -30,6 +32,7 @@ export interface DemoState {
 
 export function initialState(): DemoState {
   return {
+    raceTimes: {},
     coffeeInvites: {},
     meetup: 'none',
     v: 1,
@@ -51,6 +54,42 @@ export function initialState(): DemoState {
     theme: 'light',
     lastAdjust: null,
     reminderDismissed: false,
+  };
+}
+
+export function activeRace(state: DemoState): Race {
+  const race = raceById(state.raceId);
+  const times = state.raceTimes[race.id];
+  if (!times) return race;
+  return {
+    ...race, startTime: times.start,
+    commitments: race.commitments.map(c =>
+      !c.flexible && c.day === race.raceDay ? { ...c, ...times } : c),
+  };
+}
+
+export function reserve(state: DemoState, event: EventItem): DemoState {
+  const race = activeRace(state);
+  const now = state.now ?? { day: addDays(race.raceDay, -4), time: '09:00' };
+  if (state.saved[event.id] || bookingBlock(event, race, { ...state, now })) return state;
+  const status = event.going >= event.capacity ? 'waitlist' : 'confirmed';
+  return {
+    ...state, saved: { ...state.saved, [event.id]: status },
+    declined: state.declined.filter(id => id !== event.id),
+    reminderDismissed: status === 'confirmed' ? false : state.reminderDismissed,
+    lastAdjust: null,
+  };
+}
+
+export function withdraw(state: DemoState, event: EventItem): DemoState {
+  if (!state.saved[event.id] || state.attended.includes(event.id) ||
+      (state.now && event.day + event.start <= state.now.day + state.now.time)) return state;
+  const saved = { ...state.saved };
+  delete saved[event.id];
+  return {
+    ...state, saved, declined: [...state.declined, event.id],
+    meetup: event.id === shakeout ? 'none' : state.meetup,
+    lastAdjust: null,
   };
 }
 
@@ -77,7 +116,7 @@ interface Store {
   reset: () => void;
   race: Race;
   now: { day: string; time: string };
-  /** Kudos's current proposals (saved ones included, so the sheet can show them confirmed). */
+  /** Only fresh, actionable plans. */
   proposals: Proposal[];
   demoOpen: boolean;
   setDemoOpen: (open: boolean) => void;
@@ -108,12 +147,9 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   const update = useCallback((fn: (s: DemoState) => DemoState) => setState(fn), []);
   const reset = useCallback(() => setState(initialState()), []);
 
-  const race = raceById(state.raceId);
+  const race = activeRace(state);
   const now = state.now ?? { day: addDays(race.raceDay, -4), time: '09:00' };
-  const proposals = useMemo(
-    () => match(state.profile, eventsForRace(race.id), race, state.declined),
-    [state.profile, state.declined, race],
-  );
+  const proposals = match(state.profile, eventsForRace(race.id), race, state.declined, { ...state, now });
 
   const value = { state, update, reset, race, now, proposals, demoOpen, setDemoOpen };
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;

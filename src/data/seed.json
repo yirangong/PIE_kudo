@@ -117,7 +117,7 @@
       "title": "Recovery", "titleItalic": "with London locals", "format": "recovery", "tags": ["recovery"],
       "day": "2027-05-09", "start": "10:00", "end": "10:45",
       "meetingPoint": "Ironworks Functional Gym", "distanceKm": 0, "paceMin": null, "paceMax": null, "noDrop": true,
-      "capacity": 14, "going": 7, "goingSolo": 4, "waitlist": false, "price": 0,
+      "capacity": 7, "going": 7, "goingSolo": 4, "waitlist": true, "price": 0,
       "walkMinutes": { "marylebone": 30, "kings-cross": 25, "shoreditch": 10, "south-bank": 30 },
       "prompts": [ { "q": "Who comes", "a": "Local runners and visiting HYROX athletes share the mats." }, { "q": "The pace", "a": "Gentle mobility. Take breaks whenever you like." } ],
       "photo": "ev-recovery.jpg"
