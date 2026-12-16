@@ -4,33 +4,34 @@
 
 This is the prototype for COMS 4460 (PIE), by Yiran Gong.
 
-## What's here
+## Repository guide
 
-| Path | What |
+| Path | Purpose |
 |---|---|
-| `docs/product/brief.md` | The product: problem, users, Sofia's use case, the business |
-| `docs/product/prototype-spec.md` | What the prototype builds and how, plus the definition of done |
-| `docs/product/seed-data.json` | Demo races, hosts, events and people |
-| `docs/brand/` | The brand system: guidelines, tokens, component markup and logos |
-| `CLAUDE.md` | Instructions for coding agents building the prototype |
-
-| `src/` | The clickable prototype (Vite + React + TypeScript, plain CSS on the brand tokens) |
-| `src/agent/match.ts` | The simulated agent: a pure matcher, tested in `match.test.ts` |
+| [Product brief](docs/product/brief.md) and [prototype spec](docs/product/prototype-spec.md) | Sofia’s story and the original class scope |
+| [Demo video brief](docs/production/demo-videos.md) | Four shot lists, captions, timing, export and review instructions |
+| [Brand system](docs/brand/README.md) | Tokens, components, typography and voice |
+| [Demo data](docs/product/seed-data.json) | Canonical fixtures. Keep `src/data/seed.json` in sync |
+| `src/agent/` and `src/state/` | Matching, dates, local storage and RSVP transitions |
+| `src/screens/`, `src/components/`, `src/styles/` | Routes, reusable controls and shared styles |
+| `src/data/` | Typed fixtures and simulated athlete rosters |
+| `public/` and `scripts/` | Static assets and build utilities |
+| [Agent instructions](CLAUDE.md) | Project conventions for contributors |
 
 ## Running the app
 
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 
-`npm test` runs the matcher tests; `npm run build` makes the static site in `dist/`.
+Run `npm test` for matching, roster, seed and RSVP checks. Run `npm run build` for the static site in `dist/` and `npm run preview` to review it locally. Keep recordings in `artifacts/demo-videos/` so rebuilds leave them intact.
 
 ## Demo script (under 2 minutes)
 
 1. Welcome: GET STARTED. Onboarding is pre-filled with Sofia's profile, so tap through all three steps.
 2. Race home: tap "Kudos found 2 plans", then SAVE MY SPOT on the shakeout. Watch the finish line draw.
-3. Try NOT THIS ONE on the second plan and answer TIME: Kudos brings in something later in the day.
+3. Choose **Next plan** to see coffee. Save it and choose **Next plan** again to see pasta night. Close the sheet.
 4. Demo controls: "Skip to the day before" shows tomorrow's reminder from Maya.
 5. Demo controls: "Mark the shakeout attended", then PEOPLE: keep in touch, and ASK PRIYA about Berlin.
 
@@ -65,7 +66,7 @@ Welcome and event pages use the race dates and activity details directly, withou
 
 ## Share the simulated weekend
 
-Run `npm run build && python3 scripts/package-demo.py`. Send the resulting
+Run `npm run demo` with Python 3 installed. This rebuilds the site and packages a single file with fallback fonts. Send the resulting
 `dist/Kudos-demo.html` to a viewer. Open it in a desktop browser and choose
 **Try the Sofia & Priya demo**. On Weekend, tap Priya in the crowd, open Friday’s
 shakeout, and save a spot. Choose **Meet Priya before the run**, send the

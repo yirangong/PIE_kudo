@@ -2,7 +2,7 @@ import { expect, it } from 'vitest';
 import { seed } from './index';
 import { runners, weekendAthletes } from './runners';
 
-it('seeds 240 distinct weekend runners and reconciles each London RSVP list', () => {
+it('seeds 240 distinct London athletes and reconciles each London RSVP list', () => {
   expect(new Set(runners.map(r => r.id)).size).toBe(240);
   for (const event of seed.events) {
     const going = runners.filter(r => r.events.includes(event.id));
@@ -10,7 +10,6 @@ it('seeds 240 distinct weekend runners and reconciles each London RSVP list', ()
     expect(going.filter(r => r.solo).length).toBe(event.goingSolo);
   }
 });
-
 
 it('keeps locals visible across weekends and visitors with their race', () => {
   const [marathon, hyrox] = seed.races.map(race => weekendAthletes(race).map(r => r.id));

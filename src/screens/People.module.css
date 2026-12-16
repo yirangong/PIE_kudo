@@ -4,13 +4,6 @@
 .title {
   margin-top: var(--space-2);
 }
-.empty {
-  margin-top: var(--space-6);
-}
-.demo {
-  margin-top: var(--space-4);
-  margin-left: calc(var(--space-2) * -1);
-}
 .list {
   margin-top: var(--space-8);
 }
@@ -33,14 +26,6 @@
 }
 .space {
   height: var(--space-12);
-}
-.explore {
-  margin-top: var(--space-6);
-  width: 100%;
-}
-.list .person {
-  grid-template-columns: auto minmax(0, 1fr) auto;
-  align-items: center;
 }
 .person button {
   display: flex;

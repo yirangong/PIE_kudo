@@ -1,7 +1,7 @@
 import raw from './seed.json';
 import type { EventItem, Host, Race, Seed, Sponsor } from './types';
 
-export const seed = raw as unknown as Seed;
+export const seed: Seed = raw;
 
 export const raceById = (id: string): Race =>
   seed.races.find((r) => r.id === id) ?? seed.races[0];

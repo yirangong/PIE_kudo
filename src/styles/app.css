@@ -1,7 +1,3 @@
-/* Hallmark · macrostructure: brand-locked (docs/brand is the design system) · tone: editorial, race-morning steady · anchor hue: lane blue
- * theme: studied from docs/brand/tokens.css · display: Newsreader · body: Archivo · one lane-blue action per screen
- */
-
 /* App-level layout constants. Colors, type, spacing and radii all come from tokens.css;
    these are only the fixed sizes the spec names (phone frame, bar height) and motion timing. */
 :root {
